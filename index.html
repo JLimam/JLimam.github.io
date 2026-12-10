@@ -1,44 +1,161 @@
 <!DOCTYPE html>
 <html lang="ca">
 <head>
-<title>One Piece</title>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" type="text/css" href="styless/styless.css">
+    <meta charset="UTF-8">
+    <!-- Metaetiqueta viewport: imprescindible perquè les media queries funcionin al mòbil -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portafolis professional de Juan Limam, estudiant d'ASIX: projectes de sistemes, xarxes i web.">
+    <meta name="author" content="Juan Limam">
+    <title>Inici · Portafolis de Juan Limam</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <!-- Full d'estils extern compartit per totes les pàgines -->
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- JavaScript extern; defer = s'executa quan l'HTML ja està carregat -->
+    <script src="js/script.js" defer></script>
 </head>
 <body>
+    <!-- Enllaç d'accessibilitat: permet saltar el menú amb el teclat -->
+    <a class="salt-contingut" href="#contingut">Salta al contingut principal</a>
 
+    <!-- ===== CAPÇALERA COMUNA ===== -->
+    <header class="capcalera">
+        <div class="contenidor">
+            <a class="logo" href="index.html">
+                <img src="img/favicon.svg" alt="" width="40" height="40">
+                <span>Juan Limam</span>
+            </a>
+            <div class="navegacio">
+                <!-- Menú de navegació principal (igual a totes les pàgines) -->
+                <nav aria-label="Menú principal">
+                    <ul class="menu">
+                    <li><a href="index.html" aria-current="page">Inici</a></li>
+                    <li><a href="projectes.html">Projectes</a></li>
+                    <li><a href="galeria.html">Galeria</a></li>
+                    <li><a href="sobre-mi.html">Sobre mi</a></li>
+                    <li><a href="contacte.html">Contacte</a></li>
+                    </ul>
+                </nav>
+                <!-- Botó de tema clar/fosc (js/script.js) -->
+                <button class="boto-tema" id="boto-tema" type="button" aria-label="Canvia entre el tema clar i el fosc" aria-pressed="false">
+                    <span aria-hidden="true">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
 
-<header>
-  <img src="imatges/One-Piece-Logo.png" alt>
-</header>
+    <!-- ===== CONTINGUT PRINCIPAL ===== -->
+    <main id="contingut">
+        <div class="contenidor">
 
+            <!-- Presentació (hero): Flexbox amb text i imatge -->
+            <section class="hero" aria-labelledby="titol-hero">
+                <div class="hero-text">
+                    <span class="hero-etiqueta">Tècnic en sistemes i xarxes</span>
+                    <h1 id="titol-hero">Hola, sóc Juan Limam</h1>
+                    <p>Estudio el cicle formatiu de grau superior d'Administració de Sistemes Informàtics en Xarxa (ASIX). En aquest portafolis recullo els projectes que he fet de servidors, xarxes, ciberseguretat i desenvolupament web.</p>
+                    <div class="hero-accions">
+                        <a class="boto" href="projectes.html">Veure els projectes</a>
+                        <a class="boto boto-secundari" href="contacte.html">Contacta amb mi</a>
+                    </div>
+                </div>
+                <div class="hero-imatge">
+                    <img src="img/avatar.svg" alt="Avatar il·lustrat de Juan Limam amb les inicials JL" width="400" height="400">
+                </div>
+            </section>
 
-  <nav>
-    <ul>
-      <li><h3>Sobre:</h3></li>
-      <li><a class="active" href="index.html">Índex</a></li>
-      <li><a href="illes.html">Illes</a></li>
-      <li><a href="personatges.html">Personatges</a></li>
-      <li><a href="fruites.html">Fruites</a></li>
-      <li><a href="form.html">Formulari</a></li>
-    </ul>
-  </nav>
-  <article>
-    <img src="imatges/sombrerdepalla.png" alt>
-    <h2>Introducció</h2>
-    <p><span>One Piece</span> és un manga d'Eiichiro Oda, adaptat a
-      sèrie d'anime per l'empresa Toei Animation. El manga va començar a publicar-se a la revista Shūkan
-      Shōnen Jump l'any 1997 i l'adaptació a anime es va començar a emetre l'any 1999. </p>
-    <p>Tracta d'una sèrie de pirates que cadascú té un somni per cumplir, tots junts decideixen embarcar-se en la millor aventura de les seves vidas, illes, pirates, enemics i més, els esperen al <span>Grand Line</span> i al <span>New World</span>!
-    </p>
-  </article>
+            <!-- Accés ràpid a les seccions del lloc -->
+            <section class="seccio" aria-labelledby="titol-seccions">
+                <h2 class="seccio-titol" id="titol-seccions">Què hi trobaràs</h2>
+                <div class="targetes">
+                    <article class="targeta">
+                        <div class="targeta-icona" aria-hidden="true">🗂️</div>
+                        <h3>Projectes</h3>
+                        <p>Pràctiques de sistemes operatius, serveis de xarxa i seguretat, amb una taula resum.</p>
+                        <a href="projectes.html">Anar als projectes</a>
+                    </article>
+                    <article class="targeta">
+                        <div class="targeta-icona" aria-hidden="true">🖼️</div>
+                        <h3>Galeria</h3>
+                        <p>Imatges dels entorns i de les tecnologies amb què treballo.</p>
+                        <a href="galeria.html">Obrir la galeria</a>
+                    </article>
+                    <article class="targeta">
+                        <div class="targeta-icona" aria-hidden="true">👤</div>
+                        <h3>Sobre mi</h3>
+                        <p>La meva formació, les meves competències i allò que m'interessa.</p>
+                        <a href="sobre-mi.html">Conèixer-me</a>
+                    </article>
+                    <article class="targeta">
+                        <div class="targeta-icona" aria-hidden="true">✉️</div>
+                        <h3>Contacte</h3>
+                        <p>Formulari per proposar-me pràctiques, col·laboracions o resoldre dubtes.</p>
+                        <a href="contacte.html">Escriure'm</a>
+                    </article>
+                </div>
+            </section>
 
+            <!-- Competències principals -->
+            <section class="seccio" aria-labelledby="titol-competencies">
+                <h2 class="seccio-titol" id="titol-competencies">Competències tècniques</h2>
+                <ul class="etiquetes">
+                    <li>Windows Server</li>
+                    <li>Active Directory</li>
+                    <li>Linux (Debian/Ubuntu)</li>
+                    <li>DNS i DHCP</li>
+                    <li>Xarxes i VLAN</li>
+                    <li>Ciberseguretat</li>
+                    <li>HTML5</li>
+                    <li>CSS3</li>
+                    <li>JavaScript</li>
+                    <li>Git i GitHub</li>
+                </ul>
+            </section>
 
-<footer>
-  <p>BY: JLM</p>
-</footer>
+            <!-- Projecte destacat -->
+            <section class="seccio" aria-labelledby="titol-destacat">
+                <h2 class="seccio-titol" id="titol-destacat">Projecte destacat</h2>
+                <article class="projecte">
+                    <img src="img/active-directory.svg" alt="Esquema d'un domini Active Directory amb tres unitats organitzatives i els seus usuaris" width="800" height="600">
+                    <div class="projecte-cos">
+                        <h3>Domini Active Directory amb Windows Server</h3>
+                        <p class="projecte-meta">Administració de Sistemes Operatius · Curs 2026-27</p>
+                        <p>Instal·lació d'un controlador de domini, creació d'unitats organitzatives, usuaris i grups, i configuració de carpetes compartides amb permisos.</p>
+                        <a href="projectes.html">Veure tots els projectes</a>
+                    </div>
+                </article>
+            </section>
+        </div>
+    </main>
 
+    <!-- ===== PEU DE PÀGINA COMÚ ===== -->
+    <footer class="peu">
+        <div class="contenidor">
+            <section class="peu-bloc" aria-labelledby="peu-autor">
+                <h2 id="peu-autor">Juan Limam</h2>
+                <p>Estudiant d'Administració de Sistemes Informàtics en Xarxa (ASIX2) a l'Institut Eugeni d'Ors.</p>
+            </section>
+            <nav class="peu-bloc" aria-labelledby="peu-nav">
+                <h2 id="peu-nav">Navegació</h2>
+                <ul>
+                    <li><a href="index.html">Inici</a></li>
+                    <li><a href="projectes.html">Projectes</a></li>
+                    <li><a href="galeria.html">Galeria</a></li>
+                    <li><a href="sobre-mi.html">Sobre mi</a></li>
+                    <li><a href="contacte.html">Contacte</a></li>
+                </ul>
+            </nav>
+            <section class="peu-bloc" aria-labelledby="peu-enllacos">
+                <h2 id="peu-enllacos">Enllaços</h2>
+                <ul>
+                    <li><a href="https://github.com/JLimam" target="_blank" rel="noopener">GitHub</a></li>
+                    <li><a href="https://validator.w3.org/" target="_blank" rel="noopener">Validador HTML del W3C</a></li>
+                    <li><a href="https://developer.mozilla.org/ca/" target="_blank" rel="noopener">MDN Web Docs</a></li>
+                </ul>
+            </section>
+            <p class="peu-credits">
+                &copy; 2026 Juan Limam · M0373 Llenguatges de Marques · RA2 P2 Projecte Web · Disseny propi
+            </p>
+        </div>
+    </footer>
 </body>
 </html>
-

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <!-- Metaetiqueta viewport: imprescindible perquè les media queries funcionin al mòbil -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulari de contacte demostratiu del portafolis de Juan Limam.">
+    <meta name="author" content="Juan Limam">
+    <title>Contacte · Portafolis de Juan Limam</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <!-- Full d'estils extern compartit per totes les pàgines -->
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- JavaScript extern; defer = s'executa quan l'HTML ja està carregat -->
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <!-- Enllaç d'accessibilitat: permet saltar el menú amb el teclat -->
+    <a class="salt-contingut" href="#contingut">Salta al contingut principal</a>
+
+    <!-- ===== CAPÇALERA COMUNA ===== -->
+    <header class="capcalera">
+        <div class="contenidor">
+            <a class="logo" href="index.html">
+                <img src="img/favicon.svg" alt="" width="40" height="40">
+                <span>Juan Limam</span>
+            </a>
+            <div class="navegacio">
+                <!-- Menú de navegació principal (igual a totes les pàgines) -->
+                <nav aria-label="Menú principal">
+                    <ul class="menu">
+                    <li><a href="index.html">Inici</a></li>
+                    <li><a href="projectes.html">Projectes</a></li>
+                    <li><a href="galeria.html">Galeria</a></li>
+                    <li><a href="sobre-mi.html">Sobre mi</a></li>
+                    <li><a href="contacte.html" aria-current="page">Contacte</a></li>
+                    </ul>
+                </nav>
+                <!-- Botó de tema clar/fosc (js/script.js) -->
+                <button class="boto-tema" id="boto-tema" type="button" aria-label="Canvia entre el tema clar i el fosc" aria-pressed="false">
+                    <span aria-hidden="true">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== CONTINGUT PRINCIPAL ===== -->
+    <main id="contingut">
+        <div class="contenidor">
+
+            <h1>Contacte</h1>
+            <p class="intro-pagina">Si vols proposar-me unes pràctiques, una col·laboració o fer-me una pregunta sobre algun projecte, omple el formulari.</p>
+
+            <!-- Avís obligatori: el formulari no envia dades reals -->
+            <div class="avis" role="note">
+                <span aria-hidden="true">⚠️</span>
+                <p><strong>Formulari demostratiu.</strong> La validació HTML5 comprova les dades al navegador, però l'enviament real no està configurat: el missatge no s'envia a cap servidor.</p>
+            </div>
+
+            <!-- Formulari amb validació HTML5 -->
+            <form class="formulari" id="formulari-contacte" action="#" method="post">
+                <p>Els camps marcats amb <span class="obligatori" aria-hidden="true">*</span> són obligatoris.</p>
+
+                <div class="fila">
+                    <div class="camp">
+                        <label for="nom">Nom i cognoms <span class="obligatori" aria-hidden="true">*</span></label>
+                        <input type="text" id="nom" name="nom" required minlength="3" maxlength="60"
+                               pattern="[A-Za-zÀ-ÿ·' \-]+" autocomplete="name"
+                               placeholder="Ex.: Laia Puig Soler" aria-describedby="ajuda-nom">
+                        <small class="ajuda" id="ajuda-nom">Entre 3 i 60 caràcters. Només lletres i espais.</small>
+                    </div>
+                    <div class="camp">
+                        <label for="correu">Adreça electrònica <span class="obligatori" aria-hidden="true">*</span></label>
+                        <input type="email" id="correu" name="correu" required maxlength="80"
+                               autocomplete="email" placeholder="nom@exemple.cat" aria-describedby="ajuda-correu">
+                        <small class="ajuda" id="ajuda-correu">Format: nom@domini.cat</small>
+                    </div>
+                </div>
+
+                <div class="fila">
+                    <div class="camp">
+                        <label for="telefon">Telèfon (opcional)</label>
+                        <input type="tel" id="telefon" name="telefon" pattern="[0-9]{9}" maxlength="9"
+                               autocomplete="tel" placeholder="600123456" aria-describedby="ajuda-telefon">
+                        <small class="ajuda" id="ajuda-telefon">9 xifres, sense espais.</small>
+                    </div>
+                    <div class="camp">
+                        <label for="motiu">Motiu del contacte <span class="obligatori" aria-hidden="true">*</span></label>
+                        <select id="motiu" name="motiu" required>
+                            <option value="">Tria una opció</option>
+                            <option value="practiques">Proposta de pràctiques</option>
+                            <option value="collaboracio">Col·laboració en un projecte</option>
+                            <option value="dubte">Dubte sobre un projecte</option>
+                            <option value="altres">Altres</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="camp">
+                    <label for="assumpte">Assumpte <span class="obligatori" aria-hidden="true">*</span></label>
+                    <input type="text" id="assumpte" name="assumpte" required minlength="5" maxlength="80"
+                           placeholder="Ex.: Pràctiques d'administració de sistemes" aria-describedby="ajuda-assumpte">
+                    <small class="ajuda" id="ajuda-assumpte">Entre 5 i 80 caràcters.</small>
+                </div>
+
+                <div class="camp">
+                    <label for="missatge">Missatge <span class="obligatori" aria-hidden="true">*</span></label>
+                    <textarea id="missatge" name="missatge" rows="6" required minlength="20" maxlength="500"
+                              placeholder="Escriu aquí el teu missatge…" aria-describedby="ajuda-missatge"></textarea>
+                    <small class="ajuda" id="ajuda-missatge">Entre 20 i 500 caràcters. <span id="comptador">0</span>/500</small>
+                </div>
+
+                <div class="casella">
+                    <input type="checkbox" id="privacitat" name="privacitat" required>
+                    <label for="privacitat">He llegit i accepto que aquest formulari és només una demostració. <span class="obligatori" aria-hidden="true">*</span></label>
+                </div>
+
+                <div class="botons">
+                    <button type="submit" class="boto">Envia el missatge</button>
+                    <button type="reset" class="boto boto-secundari">Esborra</button>
+                </div>
+
+                <!-- Missatge que mostra JavaScript quan el formulari és vàlid -->
+                <div class="missatge-enviat" id="missatge-enviat" role="status" tabindex="-1" hidden>
+                    <p><strong>Formulari validat correctament.</strong> Com que és demostratiu, les dades no s'han enviat enlloc.</p>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- ===== PEU DE PÀGINA COMÚ ===== -->
+    <footer class="peu">
+        <div class="contenidor">
+            <section class="peu-bloc" aria-labelledby="peu-autor">
+                <h2 id="peu-autor">Juan Limam</h2>
+                <p>Estudiant d'Administració de Sistemes Informàtics en Xarxa (ASIX2) a l'Institut Eugeni d'Ors.</p>
+            </section>
+            <nav class="peu-bloc" aria-labelledby="peu-nav">
+                <h2 id="peu-nav">Navegació</h2>
+                <ul>
+                    <li><a href="index.html">Inici</a></li>
+                    <li><a href="projectes.html">Projectes</a></li>
+                    <li><a href="galeria.html">Galeria</a></li>
+                    <li><a href="sobre-mi.html">Sobre mi</a></li>
+                    <li><a href="contacte.html">Contacte</a></li>
+                </ul>
+            </nav>
+            <section class="peu-bloc" aria-labelledby="peu-enllacos">
+                <h2 id="peu-enllacos">Enllaços</h2>
+                <ul>
+                    <li><a href="https://github.com/JLimam" target="_blank" rel="noopener">GitHub</a></li>
+                    <li><a href="https://validator.w3.org/" target="_blank" rel="noopener">Validador HTML del W3C</a></li>
+                    <li><a href="https://developer.mozilla.org/ca/" target="_blank" rel="noopener">MDN Web Docs</a></li>
+                </ul>
+            </section>
+            <p class="peu-credits">
+                &copy; 2026 Juan Limam · M0373 Llenguatges de Marques · RA2 P2 Projecte Web · Disseny propi
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img">
+<title>Ciberseguretat</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f2027"/><stop offset="1" stop-color="#2c5364"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#g)"/>
+<path d="M400 80 L600 150 V300 C600 420 500 500 400 530 C300 500 200 420 200 300 V150 Z" fill="#14213d" stroke="#4ea8de" stroke-width="6"/><rect x="335" y="290" width="130" height="110" rx="14" fill="#f26b38"/><path d="M360 290 V250 a40 40 0 0 1 80 0 V290" fill="none" stroke="#fff" stroke-width="14"/><circle cx="400" cy="335" r="14" fill="#fff"/><rect x="394" y="340" width="12" height="35" fill="#fff"/>
+</svg>

@@ -24,22 +24,16 @@
                 <img src="img/favicon.svg" alt="" width="40" height="40">
                 <span>Juan Limam</span>
             </a>
-            <div class="navegacio">
-                <!-- Menú de navegació principal (igual a totes les pàgines) -->
-                <nav aria-label="Menú principal">
-                    <ul class="menu">
+            <!-- Menú de navegació principal (igual a totes les pàgines) -->
+            <nav aria-label="Menú principal">
+                <ul class="menu">
                     <li><a href="index.html">Inici</a></li>
                     <li><a href="projectes.html">Projectes</a></li>
                     <li><a href="galeria.html" aria-current="page">Galeria</a></li>
                     <li><a href="sobre-mi.html">Sobre mi</a></li>
                     <li><a href="contacte.html">Contacte</a></li>
-                    </ul>
-                </nav>
-                <!-- Botó de tema clar/fosc (js/script.js) -->
-                <button class="boto-tema" id="boto-tema" type="button" aria-label="Canvia entre el tema clar i el fosc" aria-pressed="false">
-                    <span aria-hidden="true">🌙</span>
-                </button>
-            </div>
+                </ul>
+            </nav>
         </div>
     </header>
 
@@ -48,76 +42,76 @@
         <div class="contenidor">
 
             <h1>Galeria</h1>
-            <p class="intro-pagina">Una selecció d'imatges dels àmbits en què treballo. Passa el ratolí per sobre (o navega-hi amb el tabulador) per veure'n el títol, i fes-hi clic per ampliar-la.</p>
+            <p class="intro-pagina">Algunes imatges sobre el que estudio. Passa el ratolí per sobre per veure'n el títol i fes-hi clic per veure-la més gran.</p>
 
             <!-- Galeria: llista d'imatges organitzada amb Flexbox -->
             <section class="seccio" aria-labelledby="titol-galeria">
                 <h2 class="seccio-titol" id="titol-galeria">Imatges</h2>
                 <ul class="galeria">
-                <li class="galeria-element">
-                    <figure>
-                        <button type="button" class="ampliar" aria-label="Amplia la imatge: Sala de servidors">
-                            <img src="img/servidors.svg" alt="Tres armaris de servidors amb indicadors lluminosos verds i taronja" width="800" height="600" loading="lazy">
-                        </button>
-                        <figcaption>Sala de servidors</figcaption>
-                    </figure>
-                </li>
-                <li class="galeria-element">
-                    <figure>
-                        <button type="button" class="ampliar" aria-label="Amplia la imatge: Topologia de xarxa">
-                            <img src="img/xarxa.svg" alt="Topologia de xarxa en arbre amb un node WAN central i sis equips connectats" width="800" height="600" loading="lazy">
-                        </button>
-                        <figcaption>Topologia de xarxa</figcaption>
-                    </figure>
-                </li>
-                <li class="galeria-element">
-                    <figure>
-                        <button type="button" class="ampliar" aria-label="Amplia la imatge: Terminal Linux">
-                            <img src="img/terminal.svg" alt="Terminal de Linux amb les ordres systemctl, ping i ip" width="800" height="600" loading="lazy">
-                        </button>
-                        <figcaption>Terminal Linux</figcaption>
-                    </figure>
-                </li>
-                <li class="galeria-element">
-                    <figure>
-                        <button type="button" class="ampliar" aria-label="Amplia la imatge: Active Directory">
-                            <img src="img/active-directory.svg" alt="Estructura d'un domini Active Directory amb tres unitats organitzatives" width="800" height="600" loading="lazy">
-                        </button>
-                        <figcaption>Active Directory</figcaption>
-                    </figure>
-                </li>
-                <li class="galeria-element">
-                    <figure>
-                        <button type="button" class="ampliar" aria-label="Amplia la imatge: Resolució DNS">
-                            <img src="img/dns.svg" alt="Esquema d'una consulta DNS recursiva entre client, resolutor i servidor autoritatiu" width="800" height="600" loading="lazy">
-                        </button>
-                        <figcaption>Resolució DNS</figcaption>
-                    </figure>
-                </li>
-                <li class="galeria-element">
-                    <figure>
-                        <button type="button" class="ampliar" aria-label="Amplia la imatge: Ciberseguretat">
-                            <img src="img/ciberseguretat.svg" alt="Escut blau amb un cadenat taronja al centre" width="800" height="600" loading="lazy">
-                        </button>
-                        <figcaption>Ciberseguretat</figcaption>
-                    </figure>
-                </li>
-                <li class="galeria-element">
-                    <figure>
-                        <button type="button" class="ampliar" aria-label="Amplia la imatge: Switch i VLAN">
-                            <img src="img/switch.svg" alt="Switch de 24 ports amb cables de xarxa de colors i dues VLAN" width="800" height="600" loading="lazy">
-                        </button>
-                        <figcaption>Switch i VLAN</figcaption>
-                    </figure>
-                </li>
-                <li class="galeria-element">
-                    <figure>
-                        <button type="button" class="ampliar" aria-label="Amplia la imatge: Codi HTML i CSS">
-                            <img src="img/codi-web.svg" alt="Editor de codi amb un menú HTML i la regla CSS display flex" width="800" height="600" loading="lazy">
-                        </button>
-                        <figcaption>Codi HTML i CSS</figcaption>
-                    </figure>
-                </li>
+                    <li class="galeria-element">
+                        <figure>
+                            <button type="button" class="ampliar" aria-label="Amplia la imatge: Sala de servidors">
+                                <img src="img/servidors.svg" alt="Tres armaris de servidors amb indicadors lluminosos verds i taronja" width="800" height="600" loading="lazy">
+                            </button>
+                            <figcaption>Sala de servidors</figcaption>
+                        </figure>
+                    </li>
+                    <li class="galeria-element">
+                        <figure>
+                            <button type="button" class="ampliar" aria-label="Amplia la imatge: Topologia de xarxa">
+                                <img src="img/xarxa.svg" alt="Topologia de xarxa en arbre amb un node WAN central i sis equips connectats" width="800" height="600" loading="lazy">
+                            </button>
+                            <figcaption>Topologia de xarxa</figcaption>
+                        </figure>
+                    </li>
+                    <li class="galeria-element">
+                        <figure>
+                            <button type="button" class="ampliar" aria-label="Amplia la imatge: Terminal Linux">
+                                <img src="img/terminal.svg" alt="Terminal de Linux amb les ordres systemctl, ping i ip" width="800" height="600" loading="lazy">
+                            </button>
+                            <figcaption>Terminal Linux</figcaption>
+                        </figure>
+                    </li>
+                    <li class="galeria-element">
+                        <figure>
+                            <button type="button" class="ampliar" aria-label="Amplia la imatge: Active Directory">
+                                <img src="img/active-directory.svg" alt="Estructura d'un domini Active Directory amb tres unitats organitzatives" width="800" height="600" loading="lazy">
+                            </button>
+                            <figcaption>Active Directory</figcaption>
+                        </figure>
+                    </li>
+                    <li class="galeria-element">
+                        <figure>
+                            <button type="button" class="ampliar" aria-label="Amplia la imatge: Resolució DNS">
+                                <img src="img/dns.svg" alt="Esquema d'una consulta DNS recursiva entre client, resolutor i servidor autoritatiu" width="800" height="600" loading="lazy">
+                            </button>
+                            <figcaption>Resolució DNS</figcaption>
+                        </figure>
+                    </li>
+                    <li class="galeria-element">
+                        <figure>
+                            <button type="button" class="ampliar" aria-label="Amplia la imatge: Ciberseguretat">
+                                <img src="img/ciberseguretat.svg" alt="Escut blau amb un cadenat taronja al centre" width="800" height="600" loading="lazy">
+                            </button>
+                            <figcaption>Ciberseguretat</figcaption>
+                        </figure>
+                    </li>
+                    <li class="galeria-element">
+                        <figure>
+                            <button type="button" class="ampliar" aria-label="Amplia la imatge: Switch i VLAN">
+                                <img src="img/switch.svg" alt="Switch de 24 ports amb cables de xarxa de colors i dues VLAN" width="800" height="600" loading="lazy">
+                            </button>
+                            <figcaption>Switch i VLAN</figcaption>
+                        </figure>
+                    </li>
+                    <li class="galeria-element">
+                        <figure>
+                            <button type="button" class="ampliar" aria-label="Amplia la imatge: Codi HTML i CSS">
+                                <img src="img/codi-web.svg" alt="Editor de codi amb un menú HTML i la regla CSS display flex" width="800" height="600" loading="lazy">
+                            </button>
+                            <figcaption>Codi HTML i CSS</figcaption>
+                        </figure>
+                    </li>
                 </ul>
             </section>
 

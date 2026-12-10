@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <!-- Metaetiqueta viewport: imprescindible perquè les media queries funcionin al mòbil -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portafolis professional de Juan Limam, estudiant d'ASIX: projectes de sistemes, xarxes i web.">
+    <meta name="description" content="Portafolis de Juan Limam, estudiant d'ASIX: projectes de sistemes, xarxes i web.">
     <meta name="author" content="Juan Limam">
     <title>Inici · Portafolis de Juan Limam</title>
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -24,22 +24,16 @@
                 <img src="img/favicon.svg" alt="" width="40" height="40">
                 <span>Juan Limam</span>
             </a>
-            <div class="navegacio">
-                <!-- Menú de navegació principal (igual a totes les pàgines) -->
-                <nav aria-label="Menú principal">
-                    <ul class="menu">
+            <!-- Menú de navegació principal (igual a totes les pàgines) -->
+            <nav aria-label="Menú principal">
+                <ul class="menu">
                     <li><a href="index.html" aria-current="page">Inici</a></li>
                     <li><a href="projectes.html">Projectes</a></li>
                     <li><a href="galeria.html">Galeria</a></li>
                     <li><a href="sobre-mi.html">Sobre mi</a></li>
                     <li><a href="contacte.html">Contacte</a></li>
-                    </ul>
-                </nav>
-                <!-- Botó de tema clar/fosc (js/script.js) -->
-                <button class="boto-tema" id="boto-tema" type="button" aria-label="Canvia entre el tema clar i el fosc" aria-pressed="false">
-                    <span aria-hidden="true">🌙</span>
-                </button>
-            </div>
+                </ul>
+            </nav>
         </div>
     </header>
 
@@ -50,11 +44,10 @@
             <!-- Presentació (hero): Flexbox amb text i imatge -->
             <section class="hero" aria-labelledby="titol-hero">
                 <div class="hero-text">
-                    <span class="hero-etiqueta">Tècnic en sistemes i xarxes</span>
                     <h1 id="titol-hero">Hola, sóc Juan Limam</h1>
-                    <p>Estudio el cicle formatiu de grau superior d'Administració de Sistemes Informàtics en Xarxa (ASIX). En aquest portafolis recullo els projectes que he fet de servidors, xarxes, ciberseguretat i desenvolupament web.</p>
+                    <p>Estudio segon d'ASIX a l'Institut Eugeni d'Ors. En aquesta web hi poso els projectes que he anat fent al cicle: servidors, xarxes, ciberseguretat i també aquesta mateixa pàgina.</p>
                     <div class="hero-accions">
-                        <a class="boto" href="projectes.html">Veure els projectes</a>
+                        <a class="boto" href="projectes.html">Els meus projectes</a>
                         <a class="boto boto-secundari" href="contacte.html">Contacta amb mi</a>
                     </div>
                 </div>
@@ -68,27 +61,23 @@
                 <h2 class="seccio-titol" id="titol-seccions">Què hi trobaràs</h2>
                 <div class="targetes">
                     <article class="targeta">
-                        <div class="targeta-icona" aria-hidden="true">🗂️</div>
                         <h3>Projectes</h3>
-                        <p>Pràctiques de sistemes operatius, serveis de xarxa i seguretat, amb una taula resum.</p>
+                        <p>Les pràctiques que he fet a classe, amb una taula resum.</p>
                         <a href="projectes.html">Anar als projectes</a>
                     </article>
                     <article class="targeta">
-                        <div class="targeta-icona" aria-hidden="true">🖼️</div>
                         <h3>Galeria</h3>
-                        <p>Imatges dels entorns i de les tecnologies amb què treballo.</p>
+                        <p>Imatges relacionades amb el que estudio.</p>
                         <a href="galeria.html">Obrir la galeria</a>
                     </article>
                     <article class="targeta">
-                        <div class="targeta-icona" aria-hidden="true">👤</div>
                         <h3>Sobre mi</h3>
-                        <p>La meva formació, les meves competències i allò que m'interessa.</p>
+                        <p>Qui sóc, què estudio i què sé fer.</p>
                         <a href="sobre-mi.html">Conèixer-me</a>
                     </article>
                     <article class="targeta">
-                        <div class="targeta-icona" aria-hidden="true">✉️</div>
                         <h3>Contacte</h3>
-                        <p>Formulari per proposar-me pràctiques, col·laboracions o resoldre dubtes.</p>
+                        <p>Si em vols dir alguna cosa, escriu-me.</p>
                         <a href="contacte.html">Escriure'm</a>
                     </article>
                 </div>
@@ -96,7 +85,7 @@
 
             <!-- Competències principals -->
             <section class="seccio" aria-labelledby="titol-competencies">
-                <h2 class="seccio-titol" id="titol-competencies">Competències tècniques</h2>
+                <h2 class="seccio-titol" id="titol-competencies">Què faig servir</h2>
                 <ul class="etiquetes">
                     <li>Windows Server</li>
                     <li>Active Directory</li>
@@ -113,7 +102,7 @@
 
             <!-- Projecte destacat -->
             <section class="seccio" aria-labelledby="titol-destacat">
-                <h2 class="seccio-titol" id="titol-destacat">Projecte destacat</h2>
+                <h2 class="seccio-titol" id="titol-destacat">Últim projecte</h2>
                 <article class="projecte">
                     <img src="img/active-directory.svg" alt="Esquema d'un domini Active Directory amb tres unitats organitzatives i els seus usuaris" width="800" height="600">
                     <div class="projecte-cos">

@@ -1,54 +1,13 @@
 /* ==========================================================================
    Portafolis de Juan Limam · M0373 RA2 P2
    JavaScript del lloc:
-     1. Canvi de tema clar/fosc amb preferència desada a localStorage
-     2. Visualització ampliada de les imatges de la galeria (<dialog>)
-     3. Formulari demostratiu: comptador de caràcters i missatge final
+     1. Visualització ampliada de les imatges de la galeria (<dialog>)
+     2. Formulari demostratiu: comptador de caràcters i missatge final
    ========================================================================== */
 
 "use strict";
 
-/* 1. TEMA CLAR / FOSC ===================================================== */
-const CLAU_TEMA = "portafolis-tema";
-const arrel = document.documentElement;          // element <html>
-const botoTema = document.getElementById("boto-tema");
-
-// Aplica el tema i actualitza la icona i l'estat del botó
-function aplicaTema(tema) {
-    if (tema === "fosc") {
-        arrel.setAttribute("data-tema", "fosc");
-    } else {
-        arrel.removeAttribute("data-tema");
-    }
-    if (botoTema) {
-        botoTema.setAttribute("aria-pressed", tema === "fosc" ? "true" : "false");
-        botoTema.querySelector("span").textContent = tema === "fosc" ? "☀️" : "🌙";
-    }
-}
-
-// En carregar la pàgina, recupera la preferència desada (si n'hi ha)
-let temaDesat = null;
-try {
-    temaDesat = localStorage.getItem(CLAU_TEMA);
-} catch (error) {
-    temaDesat = null;                             // navegació privada, etc.
-}
-aplicaTema(temaDesat === "fosc" ? "fosc" : "clar");
-
-if (botoTema) {
-    botoTema.addEventListener("click", function () {
-        const nouTema = arrel.getAttribute("data-tema") === "fosc" ? "clar" : "fosc";
-        aplicaTema(nouTema);
-        try {
-            localStorage.setItem(CLAU_TEMA, nouTema);
-        } catch (error) {
-            /* si no es pot desar, el tema només dura fins que es tanca la pàgina */
-        }
-    });
-}
-
-
-/* 2. GALERIA: IMATGE AMPLIADA ============================================= */
+/* 1. GALERIA: IMATGE AMPLIADA ============================================= */
 const visor = document.getElementById("visor");
 
 if (visor) {
@@ -81,7 +40,7 @@ if (visor) {
 }
 
 
-/* 3. FORMULARI DEMOSTRATIU ================================================ */
+/* 2. FORMULARI DEMOSTRATIU ================================================ */
 const formulari = document.getElementById("formulari-contacte");
 
 if (formulari) {

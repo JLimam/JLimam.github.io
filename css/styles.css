@@ -4,7 +4,7 @@
    Disseny propi (no parteix de cap plantilla externa).
 
    Índex:
-     1. Variables (colors, tipografia, mides) i tema fosc
+     1. Variables (colors, tipografia, mides)
      2. Reset i estils base
      3. Utilitats i accessibilitat
      4. Capçalera i menú de navegació (Flexbox)
@@ -21,7 +21,7 @@
 
 /* 1. VARIABLES ============================================================= */
 /* Les variables CSS centralitzen la paleta: si canvio un color aquí,
-   canvia a tot el lloc. El tema fosc només redefineix les variables. */
+   canvia a tot el lloc. */
 :root {
     --color-primari: #14213d;      /* blau marí: capçalera i títols */
     --color-secundari: #1f3a68;    /* blau mitjà: fons destacats */
@@ -40,19 +40,8 @@
 
     --amplada-max: 1100px;
     --radi: 12px;
-    --ombra: 0 4px 14px rgba(20, 33, 61, 0.10);
+    --ombra: 0 1px 3px rgba(20, 33, 61, 0.08);
     --transicio: 0.3s ease;
-}
-
-/* Tema fosc: s'activa amb JavaScript afegint data-tema="fosc" a <html> */
-[data-tema="fosc"] {
-    --color-fons: #0f1626;
-    --color-superficie: #182236;
-    --color-text: #e6ebf3;
-    --color-text-suau: #aab6c9;
-    --color-vora: #2c3a55;
-    --color-primari: #0b1220;
-    --color-secundari: #22406f;
 }
 
 
@@ -74,7 +63,6 @@ body {
     line-height: 1.6;
     color: var(--color-text);
     background-color: var(--color-fons);
-    transition: background-color var(--transicio), color var(--transicio);
 }
 
 /* Footer sempre al final de la finestra: body en columna (Flexbox) */
@@ -109,10 +97,6 @@ a {
     color: var(--color-accent-fosc);
     text-decoration-thickness: 2px;
     text-underline-offset: 3px;
-}
-
-[data-tema="fosc"] a {
-    color: var(--color-accent);
 }
 
 a:hover {
@@ -180,14 +164,14 @@ code {
     display: inline-block;
     padding: 0.75rem 1.5rem;
     border: 2px solid var(--color-accent);
-    border-radius: 999px;
+    border-radius: 6px;
     background-color: var(--color-accent);
     color: #fff;
     font: inherit;
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
-    transition: background-color var(--transicio), transform var(--transicio);
+    transition: background-color var(--transicio);
 }
 
 .boto:hover,
@@ -195,7 +179,6 @@ code {
     background-color: var(--color-accent-fosc);
     border-color: var(--color-accent-fosc);
     color: #fff;
-    transform: translateY(-2px);
 }
 
 .boto-secundari {
@@ -213,13 +196,9 @@ code {
 .capcalera {
     background-color: var(--color-primari);
     color: #fff;
-    position: sticky;            /* el menú es queda fix a dalt en fer scroll */
-    top: 0;
-    z-index: 50;
-    box-shadow: var(--ombra);
 }
 
-/* Flexbox: logotip a l'esquerra, menú i botó de tema a la dreta */
+/* Flexbox: logotip a l'esquerra i menú a la dreta */
 .capcalera .contenidor {
     display: flex;
     align-items: center;
@@ -277,30 +256,6 @@ code {
 .menu a[aria-current="page"] {
     background-color: var(--color-accent);
     color: #fff;
-}
-
-.navegacio {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-}
-
-/* Botó de canvi de tema (JavaScript) */
-.boto-tema {
-    width: 42px;
-    height: 42px;
-    border: 2px solid rgba(255, 255, 255, 0.4);
-    border-radius: 50%;
-    background: transparent;
-    color: #fff;
-    font-size: 1.2rem;
-    cursor: pointer;
-    transition: border-color var(--transicio), transform var(--transicio);
-}
-
-.boto-tema:hover {
-    border-color: var(--color-accent);
-    transform: rotate(20deg);
 }
 
 
@@ -392,12 +347,11 @@ main {
     display: flex;
     align-items: center;
     gap: 3rem;
-    background: linear-gradient(135deg, var(--color-secundari), var(--color-primari));
-    color: #fff;
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-vora);
     border-radius: var(--radi);
-    padding: 3rem;
+    padding: 2.5rem;
     margin-bottom: 3rem;
-    box-shadow: var(--ombra);
 }
 
 .hero-text {
@@ -405,19 +359,8 @@ main {
 }
 
 .hero-text p {
-    font-size: 1.15rem;
-    color: #dbe4f3;
-}
-
-.hero-etiqueta {
-    display: inline-block;
-    background-color: rgba(242, 107, 56, 0.2);
-    color: #ffb08f;
-    padding: 0.25rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    color: var(--color-text-suau);
 }
 
 .hero-accions {
@@ -428,12 +371,12 @@ main {
 }
 
 .hero-imatge {
-    flex: 0 0 240px;
+    flex: 0 0 200px;
 }
 
 .hero-imatge img {
     border-radius: 50%;
-    border: 6px solid var(--color-accent);
+    border: 4px solid var(--color-accent);
 }
 
 /* Graella de targetes amb Flexbox i flex-wrap */
@@ -451,17 +394,12 @@ main {
     border-radius: var(--radi);
     padding: 1.5rem;
     box-shadow: var(--ombra);
-    transition: transform var(--transicio), box-shadow var(--transicio);
+    transition: border-color var(--transicio);
 }
 
+/* :hover: la vora de la targeta canvia de color */
 .targeta:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 10px 24px rgba(20, 33, 61, 0.18);
-}
-
-.targeta-icona {
-    font-size: 2rem;
-    margin-bottom: 0.5rem;
+    border-color: var(--color-accent);
 }
 
 /* Llista de competències en format "píndola" */
@@ -509,18 +447,11 @@ main {
 
 .projecte-cos {
     flex: 1;
-}
-
-.projecte-cos {
     padding: 1.25rem 1.5rem;
 }
 
 .projecte-cos h3 {
     color: var(--color-secundari);
-}
-
-[data-tema="fosc"] .projecte-cos h3 {
-    color: #8fb8ff;
 }
 
 .projecte-meta {
@@ -823,10 +754,6 @@ main {
     color: var(--color-error);
 }
 
-[data-tema="fosc"] .obligatori {
-    color: #ff8a7a;
-}
-
 .ajuda {
     font-size: 0.85rem;
     color: var(--color-text-suau);
@@ -924,13 +851,8 @@ main {
         padding-bottom: 0.6rem;
     }
 
-    .navegacio {
+    .capcalera nav {
         flex-basis: 100%;
-        justify-content: space-between;
-    }
-
-    .capcalera {
-        position: static;            /* sense menú fix: més espai útil */
     }
 
     /* 3) Hero més compacte */
@@ -940,7 +862,7 @@ main {
     }
 
     .hero-imatge {
-        flex-basis: 170px;
+        flex-basis: 150px;
     }
 
     /* 4) Targetes: de 4 a 2 columnes */
@@ -984,11 +906,6 @@ main {
     }
 
     /* 2) Menú vertical: un enllaç per línia, fàcil de tocar amb el dit */
-    .navegacio {
-        flex-direction: column-reverse;
-        align-items: stretch;
-    }
-
     .menu {
         flex-direction: column;
         align-items: stretch;
@@ -998,10 +915,6 @@ main {
     .menu a {
         padding: 0.75rem 1rem;
         text-align: center;
-    }
-
-    .boto-tema {
-        align-self: flex-end;
     }
 
     /* 3) Hero en columna, amb la imatge a dalt */
@@ -1017,7 +930,7 @@ main {
 
     .hero-imatge {
         flex-basis: auto;
-        width: 140px;
+        width: 120px;
     }
 
     /* 4) Targetes, galeria i projectes a una sola columna */

@@ -42,4 +42,4 @@ Black Clover és una obra de Yūki Tabata (Shueisha) i l'anime és de Studio Pie
 
 ## Tecnologies
 
-HTML5 semàntic · CSS3 mobile first (Flexbox, Grid, variables, pseudoclasses, transicions, media queries) · JavaScript vanilla (menú hamburguesa, filtre, visor `<dialog>`, validació amb missatges i botó tornar a dalt) · Git i GitHub Pages
+HTML · CSS mobile first (Flexbox, Grid, variables, pseudoclasses, transicions, media queries) · JavaScript vanilla (menú hamburguesa, filtre, visor `<dialog>`, validació amb missatges i botó tornar a dalt) · Git i GitHub Pages

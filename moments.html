@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <!-- Metaetiqueta viewport: imprescindible perquè les media queries funcionin al mòbil -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Els vuit millors moments de Black Clover: captura de cada escena i explicació del que hi passa.">
+    <meta name="author" content="Juan Limam">
+    <title>Millors moments · Black Clover, web de fans</title>
+    <link rel="icon" href="img/favicon.png" type="image/png">
+    <!-- Full d'estils extern compartit per totes les pàgines -->
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- JavaScript extern; defer = s'executa quan l'HTML ja està carregat -->
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <!-- Enllaç d'accessibilitat: permet saltar el menú amb el teclat -->
+    <a class="salt-contingut" href="#contingut">Salta al contingut principal</a>
+
+    <!-- ===== CAPÇALERA COMUNA ===== -->
+    <header class="capcalera">
+        <div class="contenidor">
+            <a class="logo" href="index.html">
+                <img src="img/logo.jpg" alt="" width="40" height="40">
+                <span>Black Clover</span>
+            </a>
+            <!-- Botó del menú per al mòbil (el fa funcionar js/main.js) -->
+            <button class="boto-menu" type="button" aria-expanded="false" aria-controls="menu-principal">☰ Menú</button>
+            <!-- Menú de navegació principal (igual a totes les pàgines) -->
+            <nav aria-label="Menú principal">
+                <ul class="menu" id="menu-principal">
+                    <li><a href="index.html">Inici</a></li>
+                    <li><a href="personatges.html">Personatges</a></li>
+                    <li><a href="temporades.html">Temporades</a></li>
+                    <li><a href="moments.html" aria-current="page">Millors moments</a></li>
+                    <li><a href="galeria.html">Galeria</a></li>
+                    <li><a href="contacte.html">Contacte</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== CONTINGUT PRINCIPAL ===== -->
+    <main id="contingut">
+        <div class="contenidor">
+
+            <h1>Millors moments</h1>
+            <p class="intro-pagina">Les vuit escenes de la sèrie que més m'han marcat, amb una captura i una explicació del que hi passa.</p>
+
+            <!-- Avís d'espòilers -->
+            <div class="avis" role="note">
+                <span aria-hidden="true">⚠️</span>
+                <p><strong>Atenció, espòilers.</strong> Aquesta pàgina explica escenes concretes de l'anime. Si encara no l'has vist, potser prefereixes saltar-te-la.</p>
+            </div>
+
+            <!-- Llista de moments: cada article és una fila Flexbox (imatge + text) -->
+            <section class="seccio" aria-labelledby="titol-moments">
+                <h2 class="seccio-titol" id="titol-moments">El meu top 8</h2>
+                <div class="moments">
+                <article class="moment" id="moment-1">
+                    <figure class="moment-imatge">
+                        <img src="img/moment-1.jpg" alt="Captura: l'Asta amb el puny brillant de color vermell, a punt de fer servir el poder del grimori" width="1280" height="720" loading="lazy">
+                    </figure>
+                    <div class="moment-text">
+                        <span class="moment-num">#1</span>
+                        <h3>L'Asta fa servir el grimori per primera vegada</h3>
+                        <p class="personatge-meta">Episodi 2 · El primer combat</p>
+                        <p>Quan en Yuno està en perill, l'Asta, que no té gens de màgia, rep per sorpresa un grimori vell i negre. En fa sortir per primera vegada una espasa gegant que anul·la la màgia i guanya el combat. Tothom es pensava que no serviria per a res, i aquí demostra el contrari: és el moment en què comença de veritat la seva història.</p>
+                    </div>
+                </article>
+                <article class="moment" id="moment-2">
+                    <figure class="moment-imatge">
+                        <img src="img/moment-2.jpg" alt="Captura: l'Asta brillant davant d'en Yami, envoltat d'una aura morada" width="1280" height="720" loading="lazy">
+                    </figure>
+                    <div class="moment-text">
+                        <span class="moment-num">#2</span>
+                        <h3>En Yami tria l'Asta</h3>
+                        <p class="personatge-meta">Episodi 5 · L'examen dels Cavallers Màgics</p>
+                        <p>A l'examen d'accés als Cavallers Màgics cap capità vol un noi sense màgia. Tots el rebutgen fins que en Yami Sukehiro, el capità dels Black Bulls, el posa a prova i l'accepta al seu esquadró. Sense aquesta escena, l'Asta no hauria tingut mai l'oportunitat de demostrar res.</p>
+                    </div>
+                </article>
+                <article class="moment" id="moment-3">
+                    <figure class="moment-imatge">
+                        <img src="img/moment-3.jpg" alt="Captura de l'episodi 17: l'Asta talla l'espasa de cristall d'en Mars" width="1280" height="720" loading="lazy">
+                    </figure>
+                    <div class="moment-text">
+                        <span class="moment-num">#3</span>
+                        <h3>L'Asta contra en Mars a la masmorra</h3>
+                        <p class="personatge-meta">Episodi 17 · La primera missió perillosa</p>
+                        <p>Durant l'exploració d'una masmorra, l'Asta s'enfronta a en Mars, un mag molt més fort que ell. En un moment clau, l'Asta parteix per la meitat la seva espasa de cristall i li dona la volta al combat. Es nota com ha millorat des del primer episodi.</p>
+                    </div>
+                </article>
+                <article class="moment" id="moment-4">
+                    <figure class="moment-imatge">
+                        <img src="img/moment-4.jpg" alt="Captura de l'episodi 49: l'Asta s'aixeca contra en Vetto" width="1280" height="720" loading="lazy">
+                    </figure>
+                    <div class="moment-text">
+                        <span class="moment-num">#4</span>
+                        <h3>No rendir-se contra en Vetto</h3>
+                        <p class="personatge-meta">Episodi 49 · Temple Submarí</p>
+                        <p>Contra en Vetto, un dels enemics més forts fins aleshores, l'Asta acaba destrossat i sembla que no pot més. Llavors recorda la promesa que va fer amb en Yuno de no rendir-se mai, s'aixeca una vegada més i aconsegueix vèncer-lo. És l'escena que millor resumeix el personatge.</p>
+                    </div>
+                </article>
+                <article class="moment" id="moment-5">
+                    <figure class="moment-imatge">
+                        <img src="img/moment-5.jpg" alt="Captura de l'episodi 80: l'Asta, en Magna i en Luck aturen en Langris" width="1280" height="720" loading="lazy">
+                    </figure>
+                    <div class="moment-text">
+                        <span class="moment-num">#5</span>
+                        <h3>Els Black Bulls defensen en Finral</h3>
+                        <p class="personatge-meta">Episodi 80 · Prova de selecció dels Cavallers Reials</p>
+                        <p>En Finral perd el combat contra el seu germà petit, en Langris. Quan en Finral ja és a terra ferit, en Langris decideix acabar amb ell, però l'Asta, en Magna i en Luck entren al camp i l'aturen. És un dels moments en què es veu que els Black Bulls són una família.</p>
+                    </div>
+                </article>
+                <article class="moment" id="moment-6">
+                    <figure class="moment-imatge">
+                        <img src="img/moment-6.jpg" alt="Captura de l'episodi 167: l'Asta i en Yami lluitant junts" width="1280" height="720" loading="lazy">
+                    </figure>
+                    <div class="moment-text">
+                        <span class="moment-num">#6</span>
+                        <h3>L'Asta i en Yami contra en Dante</h3>
+                        <p class="personatge-meta">Episodi 167 · Black Oath</p>
+                        <p>El capità i el seu membre més jove lluiten per fi colze a colze contra en Dante, un enemic que sembla impossible de derrotar. L'animació d'aquest episodi és espectacular i és un dels més ben valorats de tot l'anime.</p>
+                    </div>
+                </article>
+                <article class="moment" id="moment-7">
+                    <figure class="moment-imatge">
+                        <img src="img/moment-7.jpg" alt="Captura dels episodis 169 i 170: l'Asta davant del dimoni de l'antimàgia" width="1280" height="720" loading="lazy">
+                    </figure>
+                    <div class="moment-text">
+                        <span class="moment-num">#7</span>
+                        <h3>L'Asta es fa amic del seu dimoni</h3>
+                        <p class="personatge-meta">Episodis 169 i 170 · El ritual</p>
+                        <p>L'Asta s'enfronta al dimoni que viu dins del seu grimori per poder controlar el seu poder. Quan el guanya, en lloc de convertir-lo en el seu servent, decideix fer-se'n amic. Després descobrim que es diu Liebe i que, com l'Asta, mai havia tingut màgia.</p>
+                    </div>
+                </article>
+                <article class="moment" id="moment-8">
+                    <figure class="moment-imatge">
+                        <img src="img/moment-8.jpg" alt="Captura de la nova temporada: la Noelle amb la forma de Valquíria Sagrada" width="1280" height="720" loading="lazy">
+                    </figure>
+                    <div class="moment-text">
+                        <span class="moment-num">#8</span>
+                        <h3>La Noelle desperta la Valquíria Sagrada</h3>
+                        <p class="personatge-meta">Nova temporada, episodi 6 · 2026</p>
+                        <p>Després d'entrenar molt, la Noelle aconsegueix la seva transformació més forta, el vestit de Valquíria Sagrada. Amb aquest poder s'enfronta a la Vanica, la persona que va destrossar la seva família. Veure com ha canviat des que no sabia controlar l'aigua és molt emocionant.</p>
+                    </div>
+                </article>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ===== PEU DE PÀGINA COMÚ ===== -->
+    <footer class="peu">
+        <div class="contenidor">
+            <section class="peu-bloc" aria-labelledby="peu-sobre">
+                <h2 id="peu-sobre">Sobre aquesta web</h2>
+                <p>Web de fans no oficial, feta com a projecte de classe. Black Clover és una obra de Yūki Tabata (Shueisha); l'anime és de Studio Pierrot.</p>
+            </section>
+            <nav class="peu-bloc" aria-labelledby="peu-nav">
+                <h2 id="peu-nav">Navegació</h2>
+                <ul>
+                    <li><a href="index.html">Inici</a></li>
+                    <li><a href="personatges.html">Personatges</a></li>
+                    <li><a href="temporades.html">Temporades</a></li>
+                    <li><a href="moments.html">Millors moments</a></li>
+                    <li><a href="galeria.html">Galeria</a></li>
+                    <li><a href="contacte.html">Contacte</a></li>
+                </ul>
+            </nav>
+            <section class="peu-bloc" aria-labelledby="peu-enllacos">
+                <h2 id="peu-enllacos">On seguir-la</h2>
+                <ul>
+                    <li><a href="https://www.crunchyroll.com/" target="_blank" rel="noopener">Crunchyroll (anime)</a></li>
+                    <li><a href="https://mangaplus.shueisha.co.jp/" target="_blank" rel="noopener">MANGA Plus (manga)</a></li>
+                    <li><a href="https://github.com/JLimam" target="_blank" rel="noopener">GitHub de l'autor</a></li>
+                </ul>
+            </section>
+            <p class="peu-credits">
+                &copy; 2026 Juan Limam · M0373 Llenguatges de Marques · RA2 P2 Projecte Web · Disseny propi
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

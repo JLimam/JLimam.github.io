@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <!-- Metaetiqueta viewport: imprescindible perquè les media queries funcionin al mòbil -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Temporades de l'anime de Black Clover, episodis, dates d'emissió i cronologia del manga.">
+    <meta name="author" content="Juan Limam">
+    <title>Temporades · Black Clover, web de fans</title>
+    <link rel="icon" href="img/favicon.png" type="image/png">
+    <!-- Full d'estils extern compartit per totes les pàgines -->
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- JavaScript extern; defer = s'executa quan l'HTML ja està carregat -->
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <!-- Enllaç d'accessibilitat: permet saltar el menú amb el teclat -->
+    <a class="salt-contingut" href="#contingut">Salta al contingut principal</a>
+
+    <!-- ===== CAPÇALERA COMUNA ===== -->
+    <header class="capcalera">
+        <div class="contenidor">
+            <a class="logo" href="index.html">
+                <img src="img/logo.jpg" alt="" width="40" height="40">
+                <span>Black Clover</span>
+            </a>
+            <!-- Botó del menú per al mòbil (el fa funcionar js/main.js) -->
+            <button class="boto-menu" type="button" aria-expanded="false" aria-controls="menu-principal">☰ Menú</button>
+            <!-- Menú de navegació principal (igual a totes les pàgines) -->
+            <nav aria-label="Menú principal">
+                <ul class="menu" id="menu-principal">
+                    <li><a href="index.html">Inici</a></li>
+                    <li><a href="personatges.html">Personatges</a></li>
+                    <li><a href="temporades.html" aria-current="page">Temporades</a></li>
+                    <li><a href="moments.html">Millors moments</a></li>
+                    <li><a href="galeria.html">Galeria</a></li>
+                    <li><a href="contacte.html">Contacte</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== CONTINGUT PRINCIPAL ===== -->
+    <main id="contingut">
+        <div class="contenidor">
+
+            <h1>Temporades</h1>
+            <p class="intro-pagina">L'anime de Black Clover va tenir 170 episodis entre 2017 i 2021. Després d'una pausa de més de cinc anys, a l'octubre de 2026 va tornar amb una nova temporada.</p>
+
+            <!-- Taula amb thead, tbody i th -->
+            <section class="seccio" aria-labelledby="titol-taula">
+                <h2 class="seccio-titol" id="titol-taula">L'anime per temporades</h2>
+                <div class="taula-contenidor">
+                    <table class="taula">
+                        <caption>Temporades de l'anime, episodis, dates d'emissió al Japó i estat</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Temporada</th>
+                                <th scope="col">Episodis</th>
+                                <th scope="col">Emissió</th>
+                                <th scope="col">Estat</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Temporada 1</th>
+                                <td data-etiqueta="Episodis">1-51</td>
+                                <td data-etiqueta="Emissió">oct. 2017 - set. 2018</td>
+                                <td data-etiqueta="Estat"><span class="estat estat-acabat">Acabada</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Temporada 2</th>
+                                <td data-etiqueta="Episodis">52-102</td>
+                                <td data-etiqueta="Emissió">oct. 2018 - set. 2019</td>
+                                <td data-etiqueta="Estat"><span class="estat estat-acabat">Acabada</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Temporada 3</th>
+                                <td data-etiqueta="Episodis">103-154</td>
+                                <td data-etiqueta="Emissió">oct. 2019 - des. 2020</td>
+                                <td data-etiqueta="Estat"><span class="estat estat-acabat">Acabada</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Temporada 4</th>
+                                <td data-etiqueta="Episodis">155-170</td>
+                                <td data-etiqueta="Emissió">des. 2020 - mar. 2021</td>
+                                <td data-etiqueta="Estat"><span class="estat estat-acabat">Acabada</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Nova temporada</th>
+                                <td data-etiqueta="Episodis">Nous episodis</td>
+                                <td data-etiqueta="Emissió">des d'oct. 2026</td>
+                                <td data-etiqueta="Estat"><span class="estat estat-curs">En emissió</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Pel·lícula: <cite>Sword of the Wizard King</cite></th>
+                                <td data-etiqueta="Episodis">Film</td>
+                                <td data-etiqueta="Emissió">juny 2023 (Netflix)</td>
+                                <td data-etiqueta="Estat"><span class="estat estat-acabat">Estrenada</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Cronologia de la sèrie -->
+            <section class="seccio" aria-labelledby="titol-cronologia">
+                <h2 class="seccio-titol" id="titol-cronologia">Dates clau</h2>
+                <ol class="cronologia">
+                    <li>
+                        <time datetime="2015-02-16">Febrer de 2015</time>
+                        <h3>Comença el manga</h3>
+                        <p>Es publica el primer capítol a la revista Weekly Shōnen Jump.</p>
+                    </li>
+                    <li>
+                        <time datetime="2017-10-03">Octubre de 2017</time>
+                        <h3>Estrena de l'anime</h3>
+                        <p>Studio Pierrot estrena l'anime a la televisió japonesa.</p>
+                    </li>
+                    <li>
+                        <time datetime="2021-03-30">Març de 2021</time>
+                        <h3>Pausa de l'anime</h3>
+                        <p>S'emet l'episodi 170 i l'anime s'atura.</p>
+                    </li>
+                    <li>
+                        <time datetime="2023">2023</time>
+                        <h3>Pel·lícula i canvi de revista</h3>
+                        <p>S'estrena la pel·lícula a Netflix i el manga passa a la revista trimestral Jump GIGA.</p>
+                    </li>
+                    <li>
+                        <time datetime="2026-05-01">Maig de 2026</time>
+                        <h3>Final del manga</h3>
+                        <p>El manga acaba al capítol 392, després d'onze anys.</p>
+                    </li>
+                    <li>
+                        <time datetime="2026-10">Octubre de 2026</time>
+                        <h3>Torna l'anime</h3>
+                        <p>Comença la nova temporada, que es pot veure a Crunchyroll.</p>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- Fonts de les dades -->
+            <section class="seccio" aria-labelledby="titol-fonts">
+                <h2 class="seccio-titol" id="titol-fonts">Fonts</h2>
+                <ul>
+                    <li><a href="https://en.wikipedia.org/wiki/List_of_Black_Clover_episodes" target="_blank" rel="noopener">Llista d'episodis de Black Clover (Wikipedia, en anglès)</a></li>
+                    <li><a href="https://www.animenewsnetwork.com/" target="_blank" rel="noopener">Anime News Network</a></li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <!-- ===== PEU DE PÀGINA COMÚ ===== -->
+    <footer class="peu">
+        <div class="contenidor">
+            <section class="peu-bloc" aria-labelledby="peu-sobre">
+                <h2 id="peu-sobre">Sobre aquesta web</h2>
+                <p>Web de fans no oficial, feta com a projecte de classe. Black Clover és una obra de Yūki Tabata (Shueisha); l'anime és de Studio Pierrot.</p>
+            </section>
+            <nav class="peu-bloc" aria-labelledby="peu-nav">
+                <h2 id="peu-nav">Navegació</h2>
+                <ul>
+                    <li><a href="index.html">Inici</a></li>
+                    <li><a href="personatges.html">Personatges</a></li>
+                    <li><a href="temporades.html">Temporades</a></li>
+                    <li><a href="moments.html">Millors moments</a></li>
+                    <li><a href="galeria.html">Galeria</a></li>
+                    <li><a href="contacte.html">Contacte</a></li>
+                </ul>
+            </nav>
+            <section class="peu-bloc" aria-labelledby="peu-enllacos">
+                <h2 id="peu-enllacos">On seguir-la</h2>
+                <ul>
+                    <li><a href="https://www.crunchyroll.com/" target="_blank" rel="noopener">Crunchyroll (anime)</a></li>
+                    <li><a href="https://mangaplus.shueisha.co.jp/" target="_blank" rel="noopener">MANGA Plus (manga)</a></li>
+                    <li><a href="https://github.com/JLimam" target="_blank" rel="noopener">GitHub de l'autor</a></li>
+                </ul>
+            </section>
+            <p class="peu-credits">
+                &copy; 2026 Juan Limam · M0373 Llenguatges de Marques · RA2 P2 Projecte Web · Disseny propi
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

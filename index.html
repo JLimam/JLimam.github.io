@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <!-- Metaetiqueta viewport: imprescindible perquè les media queries funcionin al mòbil -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portafolis de Juan Limam, estudiant d'ASIX: projectes de sistemes, xarxes i web.">
+    <meta name="description" content="Web de fans de Black Clover: de què va la sèrie, personatges, temporades i galeria.">
     <meta name="author" content="Juan Limam">
-    <title>Inici · Portafolis de Juan Limam</title>
-    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <title>Inici · Black Clover, web de fans</title>
+    <link rel="icon" href="img/favicon.png" type="image/png">
     <!-- Full d'estils extern compartit per totes les pàgines -->
     <link rel="stylesheet" href="css/styles.css">
     <!-- JavaScript extern; defer = s'executa quan l'HTML ja està carregat -->
-    <script src="js/script.js" defer></script>
+    <script src="js/main.js" defer></script>
 </head>
 <body>
     <!-- Enllaç d'accessibilitat: permet saltar el menú amb el teclat -->
@@ -21,16 +21,19 @@
     <header class="capcalera">
         <div class="contenidor">
             <a class="logo" href="index.html">
-                <img src="img/favicon.svg" alt="" width="40" height="40">
-                <span>Juan Limam</span>
+                <img src="img/logo.jpg" alt="" width="40" height="40">
+                <span>Black Clover</span>
             </a>
+            <!-- Botó del menú per al mòbil (el fa funcionar js/main.js) -->
+            <button class="boto-menu" type="button" aria-expanded="false" aria-controls="menu-principal">☰ Menú</button>
             <!-- Menú de navegació principal (igual a totes les pàgines) -->
             <nav aria-label="Menú principal">
-                <ul class="menu">
+                <ul class="menu" id="menu-principal">
                     <li><a href="index.html" aria-current="page">Inici</a></li>
-                    <li><a href="projectes.html">Projectes</a></li>
+                    <li><a href="personatges.html">Personatges</a></li>
+                    <li><a href="temporades.html">Temporades</a></li>
+                    <li><a href="moments.html">Millors moments</a></li>
                     <li><a href="galeria.html">Galeria</a></li>
-                    <li><a href="sobre-mi.html">Sobre mi</a></li>
                     <li><a href="contacte.html">Contacte</a></li>
                 </ul>
             </nav>
@@ -44,74 +47,80 @@
             <!-- Presentació (hero): Flexbox amb text i imatge -->
             <section class="hero" aria-labelledby="titol-hero">
                 <div class="hero-text">
-                    <h1 id="titol-hero">Hola, sóc Juan Limam</h1>
-                    <p>Estudio segon d'ASIX a l'Institut Eugeni d'Ors. En aquesta web hi poso els projectes que he anat fent al cicle: servidors, xarxes, ciberseguretat i també aquesta mateixa pàgina.</p>
+                    <h1 id="titol-hero">Black Clover</h1>
+                    <p>En un regne on tothom neix amb màgia, el protagonista és l'únic que no en té. Aquesta és la meva web sobre el manga i l'anime de Yūki Tabata.</p>
                     <div class="hero-accions">
-                        <a class="boto" href="projectes.html">Els meus projectes</a>
-                        <a class="boto boto-secundari" href="contacte.html">Contacta amb mi</a>
+                        <a class="boto" href="personatges.html">Coneix els personatges</a>
+                        <a class="boto boto-secundari" href="temporades.html">Veure les temporades</a>
                     </div>
                 </div>
                 <div class="hero-imatge">
-                    <img src="img/avatar.svg" alt="Avatar il·lustrat de Juan Limam amb les inicials JL" width="400" height="400">
+                    <img src="img/portada.jpg" alt="Pòster de Black Clover amb l'Asta, en Yami i altres personatges dels Black Bulls" width="310" height="420">
                 </div>
             </section>
+
+            <!-- Resum de la història + fitxa lateral (aside) -->
+            <div class="dues-columnes seccio">
+                <section class="columna-text" aria-labelledby="titol-historia">
+                    <h2 class="seccio-titol" id="titol-historia">De què va</h2>
+                    <p><strong>Black Clover</strong> és un manga de Yūki Tabata que es va començar a publicar el 2015 i que es va convertir en anime el 2017. Passa al Regne del Trèvol, un país on la màgia ho és tot: decideix qui té poder, qui és respectat i qui queda arraconat. Quan els joves compleixen quinze anys reben un grimori, un llibre de màgia que amplifica el seu poder i que els acompanyarà tota la vida.</p>
+                    <p>Els protagonistes són l'Asta i en Yuno, dos orfes que van ser abandonats el mateix dia a l'església d'un poble petit i pobre de la frontera. Han crescut junts com si fossin germans i tots dos tenen el mateix somni: arribar a ser el Rei Mag, el mag més important del regne. El problema és que en Yuno té un talent enorme per a la màgia i l'Asta no en té gens.</p>
+                    <p>El dia de la cerimònia, en Yuno rep un grimori llegendari de quatre fulles. L'Asta es queda sense res… fins que apareix un grimori misteriós de cinc fulles amb espases que anul·len qualsevol encanteri: l'antimàgia. A partir d'aquí, tots dos entren als Cavallers Màgics, els soldats que protegeixen el regne, però en esquadrons molt diferents: en Yuno als Golden Dawn, l'esquadró d'elit, i l'Asta als Black Bulls, el grup amb pitjor fama de tots.</p>
+                    <p>La sèrie barreja combats plens de màgia, humor i molta amistat. El missatge principal és que l'esforç i no rendir-se mai poden superar el talent i l'origen de cadascú.</p>
+                </section>
+                <aside class="fitxa" aria-labelledby="titol-fitxa">
+                    <h2 id="titol-fitxa">Fitxa de la sèrie</h2>
+                    <dl>
+                        <dt>Autor</dt>
+                        <dd>Yūki Tabata</dd>
+                        <dt>Manga</dt>
+                        <dd>2015-2026 · 392 capítols</dd>
+                        <dt>Anime</dt>
+                        <dd>Studio Pierrot · des de 2017</dd>
+                        <dt>Gènere</dt>
+                        <dd>Shōnen · fantasia · acció</dd>
+                        <dt>On veure-la</dt>
+                        <dd>Crunchyroll</dd>
+                    </dl>
+                </aside>
+            </div>
 
             <!-- Accés ràpid a les seccions del lloc -->
             <section class="seccio" aria-labelledby="titol-seccions">
                 <h2 class="seccio-titol" id="titol-seccions">Què hi trobaràs</h2>
                 <div class="targetes">
                     <article class="targeta">
-                        <h3>Projectes</h3>
-                        <p>Les pràctiques que he fet a classe, amb una taula resum.</p>
-                        <a href="projectes.html">Anar als projectes</a>
+                        <h3>Personatges</h3>
+                        <p>Els protagonistes, el seu esquadró i el tipus de màgia que fan servir.</p>
+                        <a href="personatges.html">Veure els personatges</a>
+                    </article>
+                    <article class="targeta">
+                        <h3>Temporades</h3>
+                        <p>Una taula amb totes les temporades de l'anime i les dates clau.</p>
+                        <a href="temporades.html">Veure les temporades</a>
+                    </article>
+                    <article class="targeta">
+                        <h3>Millors moments</h3>
+                        <p>El meu top 8 d'escenes, amb captures i què hi passa.</p>
+                        <a href="moments.html">Veure el top 8</a>
                     </article>
                     <article class="targeta">
                         <h3>Galeria</h3>
-                        <p>Imatges relacionades amb el que estudio.</p>
+                        <p>Les captures dels millors moments, que pots ampliar fent-hi clic.</p>
                         <a href="galeria.html">Obrir la galeria</a>
-                    </article>
-                    <article class="targeta">
-                        <h3>Sobre mi</h3>
-                        <p>Qui sóc, què estudio i què sé fer.</p>
-                        <a href="sobre-mi.html">Conèixer-me</a>
-                    </article>
-                    <article class="targeta">
-                        <h3>Contacte</h3>
-                        <p>Si em vols dir alguna cosa, escriu-me.</p>
-                        <a href="contacte.html">Escriure'm</a>
                     </article>
                 </div>
             </section>
 
-            <!-- Competències principals -->
-            <section class="seccio" aria-labelledby="titol-competencies">
-                <h2 class="seccio-titol" id="titol-competencies">Què faig servir</h2>
+            <!-- Per què m'agrada -->
+            <section class="seccio" aria-labelledby="titol-perque">
+                <h2 class="seccio-titol" id="titol-perque">Per què val la pena</h2>
                 <ul class="etiquetes">
-                    <li>Windows Server</li>
-                    <li>Active Directory</li>
-                    <li>Linux (Debian/Ubuntu)</li>
-                    <li>DNS i DHCP</li>
-                    <li>Xarxes TCP/IP</li>
-                    <li>Ciberseguretat</li>
-                    <li>HTML5</li>
-                    <li>CSS3</li>
-                    <li>JavaScript</li>
-                    <li>Git i GitHub</li>
+                    <li>Un protagonista que no es rendeix mai</li>
+                    <li>Combats amb molta màgia</li>
+                    <li>Un esquadró de personatges molt diferents</li>
+                    <li>Rivalitat i amistat entre l'Asta i en Yuno</li>
                 </ul>
-            </section>
-
-            <!-- Projecte destacat -->
-            <section class="seccio" aria-labelledby="titol-destacat">
-                <h2 class="seccio-titol" id="titol-destacat">Últim projecte</h2>
-                <article class="projecte">
-                    <img src="img/active-directory.svg" alt="Esquema d'un domini Active Directory amb tres unitats organitzatives i els seus usuaris" width="800" height="600">
-                    <div class="projecte-cos">
-                        <h3>Domini Active Directory amb Windows Server</h3>
-                        <p class="projecte-meta">Administració de Sistemes Operatius · Curs 2026-27</p>
-                        <p>Instal·lació d'un controlador de domini, creació d'unitats organitzatives, usuaris i grups, i configuració de carpetes compartides amb permisos.</p>
-                        <a href="projectes.html">Veure tots els projectes</a>
-                    </div>
-                </article>
             </section>
         </div>
     </main>
@@ -119,26 +128,27 @@
     <!-- ===== PEU DE PÀGINA COMÚ ===== -->
     <footer class="peu">
         <div class="contenidor">
-            <section class="peu-bloc" aria-labelledby="peu-autor">
-                <h2 id="peu-autor">Juan Limam</h2>
-                <p>Estudiant d'Administració de Sistemes Informàtics en Xarxa (ASIX2) a l'Institut Eugeni d'Ors.</p>
+            <section class="peu-bloc" aria-labelledby="peu-sobre">
+                <h2 id="peu-sobre">Sobre aquesta web</h2>
+                <p>Web de fans no oficial, feta com a projecte de classe. Black Clover és una obra de Yūki Tabata (Shueisha); l'anime és de Studio Pierrot.</p>
             </section>
             <nav class="peu-bloc" aria-labelledby="peu-nav">
                 <h2 id="peu-nav">Navegació</h2>
                 <ul>
                     <li><a href="index.html">Inici</a></li>
-                    <li><a href="projectes.html">Projectes</a></li>
+                    <li><a href="personatges.html">Personatges</a></li>
+                    <li><a href="temporades.html">Temporades</a></li>
+                    <li><a href="moments.html">Millors moments</a></li>
                     <li><a href="galeria.html">Galeria</a></li>
-                    <li><a href="sobre-mi.html">Sobre mi</a></li>
                     <li><a href="contacte.html">Contacte</a></li>
                 </ul>
             </nav>
             <section class="peu-bloc" aria-labelledby="peu-enllacos">
-                <h2 id="peu-enllacos">Enllaços</h2>
+                <h2 id="peu-enllacos">On seguir-la</h2>
                 <ul>
-                    <li><a href="https://github.com/JLimam" target="_blank" rel="noopener">GitHub</a></li>
-                    <li><a href="https://validator.w3.org/" target="_blank" rel="noopener">Validador HTML del W3C</a></li>
-                    <li><a href="https://developer.mozilla.org/ca/" target="_blank" rel="noopener">MDN Web Docs</a></li>
+                    <li><a href="https://www.crunchyroll.com/" target="_blank" rel="noopener">Crunchyroll (anime)</a></li>
+                    <li><a href="https://mangaplus.shueisha.co.jp/" target="_blank" rel="noopener">MANGA Plus (manga)</a></li>
+                    <li><a href="https://github.com/JLimam" target="_blank" rel="noopener">GitHub de l'autor</a></li>
                 </ul>
             </section>
             <p class="peu-credits">

@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <!-- Metaetiqueta viewport: imprescindible perquè les media queries funcionin al mòbil -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Galeria d'imatges sobre sistemes, xarxes, ciberseguretat i desenvolupament web.">
+    <meta name="description" content="Galeria d'imatges de Black Clover.">
     <meta name="author" content="Juan Limam">
-    <title>Galeria · Portafolis de Juan Limam</title>
-    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <title>Galeria · Black Clover, web de fans</title>
+    <link rel="icon" href="img/favicon.png" type="image/png">
     <!-- Full d'estils extern compartit per totes les pàgines -->
     <link rel="stylesheet" href="css/styles.css">
     <!-- JavaScript extern; defer = s'executa quan l'HTML ja està carregat -->
-    <script src="js/script.js" defer></script>
+    <script src="js/main.js" defer></script>
 </head>
 <body>
     <!-- Enllaç d'accessibilitat: permet saltar el menú amb el teclat -->
@@ -21,16 +21,19 @@
     <header class="capcalera">
         <div class="contenidor">
             <a class="logo" href="index.html">
-                <img src="img/favicon.svg" alt="" width="40" height="40">
-                <span>Juan Limam</span>
+                <img src="img/logo.jpg" alt="" width="40" height="40">
+                <span>Black Clover</span>
             </a>
+            <!-- Botó del menú per al mòbil (el fa funcionar js/main.js) -->
+            <button class="boto-menu" type="button" aria-expanded="false" aria-controls="menu-principal">☰ Menú</button>
             <!-- Menú de navegació principal (igual a totes les pàgines) -->
             <nav aria-label="Menú principal">
-                <ul class="menu">
+                <ul class="menu" id="menu-principal">
                     <li><a href="index.html">Inici</a></li>
-                    <li><a href="projectes.html">Projectes</a></li>
+                    <li><a href="personatges.html">Personatges</a></li>
+                    <li><a href="temporades.html">Temporades</a></li>
+                    <li><a href="moments.html">Millors moments</a></li>
                     <li><a href="galeria.html" aria-current="page">Galeria</a></li>
-                    <li><a href="sobre-mi.html">Sobre mi</a></li>
                     <li><a href="contacte.html">Contacte</a></li>
                 </ul>
             </nav>
@@ -42,7 +45,7 @@
         <div class="contenidor">
 
             <h1>Galeria</h1>
-            <p class="intro-pagina">Algunes imatges sobre el que estudio. Passa el ratolí per sobre per veure'n el títol i fes-hi clic per veure-la més gran.</p>
+            <p class="intro-pagina">Captures dels millors moments de la sèrie. Passa el ratolí per sobre d'una imatge per veure'n el títol i fes-hi clic per veure-la més gran (amb les fletxes passes a la següent).</p>
 
             <!-- Galeria: llista d'imatges organitzada amb Flexbox -->
             <section class="seccio" aria-labelledby="titol-galeria">
@@ -50,77 +53,82 @@
                 <ul class="galeria">
                     <li class="galeria-element">
                         <figure>
-                            <button type="button" class="ampliar" aria-label="Amplia la imatge: Sala de servidors">
-                                <img src="img/servidors.svg" alt="Tres armaris de servidors amb indicadors lluminosos verds i taronja" width="800" height="600" loading="lazy">
+                            <button type="button" class="ampliar" aria-label="Amplia la imatge: L'Asta fa servir el grimori per primera vegada">
+                                <img src="img/moment-1.jpg" alt="Captura: l'Asta amb el puny brillant de color vermell, a punt de fer servir el poder del grimori" width="1280" height="720" loading="lazy">
                             </button>
-                            <figcaption>Sala de servidors</figcaption>
+                            <figcaption>L'Asta fa servir el grimori per primera vegada</figcaption>
                         </figure>
                     </li>
                     <li class="galeria-element">
                         <figure>
-                            <button type="button" class="ampliar" aria-label="Amplia la imatge: Topologia de xarxa">
-                                <img src="img/xarxa.svg" alt="Topologia de xarxa en arbre amb un node WAN central i sis equips connectats" width="800" height="600" loading="lazy">
+                            <button type="button" class="ampliar" aria-label="Amplia la imatge: En Yami tria l'Asta">
+                                <img src="img/moment-2.jpg" alt="Captura: l'Asta brillant davant d'en Yami, envoltat d'una aura morada" width="1280" height="720" loading="lazy">
                             </button>
-                            <figcaption>Topologia de xarxa</figcaption>
+                            <figcaption>En Yami tria l'Asta</figcaption>
                         </figure>
                     </li>
                     <li class="galeria-element">
                         <figure>
-                            <button type="button" class="ampliar" aria-label="Amplia la imatge: Terminal Linux">
-                                <img src="img/terminal.svg" alt="Terminal de Linux amb les ordres systemctl, ping i ip" width="800" height="600" loading="lazy">
+                            <button type="button" class="ampliar" aria-label="Amplia la imatge: L'Asta contra en Mars a la masmorra">
+                                <img src="img/moment-3.jpg" alt="Captura de l'episodi 17: l'Asta talla l'espasa de cristall d'en Mars" width="1280" height="720" loading="lazy">
                             </button>
-                            <figcaption>Terminal Linux</figcaption>
+                            <figcaption>L'Asta contra en Mars a la masmorra</figcaption>
                         </figure>
                     </li>
                     <li class="galeria-element">
                         <figure>
-                            <button type="button" class="ampliar" aria-label="Amplia la imatge: Active Directory">
-                                <img src="img/active-directory.svg" alt="Estructura d'un domini Active Directory amb tres unitats organitzatives" width="800" height="600" loading="lazy">
+                            <button type="button" class="ampliar" aria-label="Amplia la imatge: No rendir-se contra en Vetto">
+                                <img src="img/moment-4.jpg" alt="Captura de l'episodi 49: l'Asta s'aixeca contra en Vetto" width="1280" height="720" loading="lazy">
                             </button>
-                            <figcaption>Active Directory</figcaption>
+                            <figcaption>No rendir-se contra en Vetto</figcaption>
                         </figure>
                     </li>
                     <li class="galeria-element">
                         <figure>
-                            <button type="button" class="ampliar" aria-label="Amplia la imatge: Resolució DNS">
-                                <img src="img/dns.svg" alt="Esquema d'una consulta DNS recursiva entre client, resolutor i servidor autoritatiu" width="800" height="600" loading="lazy">
+                            <button type="button" class="ampliar" aria-label="Amplia la imatge: Els Black Bulls defensen en Finral">
+                                <img src="img/moment-5.jpg" alt="Captura de l'episodi 80: l'Asta, en Magna i en Luck aturen en Langris" width="1280" height="720" loading="lazy">
                             </button>
-                            <figcaption>Resolució DNS</figcaption>
+                            <figcaption>Els Black Bulls defensen en Finral</figcaption>
                         </figure>
                     </li>
                     <li class="galeria-element">
                         <figure>
-                            <button type="button" class="ampliar" aria-label="Amplia la imatge: Ciberseguretat">
-                                <img src="img/ciberseguretat.svg" alt="Escut blau amb un cadenat taronja al centre" width="800" height="600" loading="lazy">
+                            <button type="button" class="ampliar" aria-label="Amplia la imatge: L'Asta i en Yami contra en Dante">
+                                <img src="img/moment-6.jpg" alt="Captura de l'episodi 167: l'Asta i en Yami lluitant junts" width="1280" height="720" loading="lazy">
                             </button>
-                            <figcaption>Ciberseguretat</figcaption>
+                            <figcaption>L'Asta i en Yami contra en Dante</figcaption>
                         </figure>
                     </li>
                     <li class="galeria-element">
                         <figure>
-                            <button type="button" class="ampliar" aria-label="Amplia la imatge: Switch i VLAN">
-                                <img src="img/switch.svg" alt="Switch de 24 ports amb cables de xarxa de colors i dues VLAN" width="800" height="600" loading="lazy">
+                            <button type="button" class="ampliar" aria-label="Amplia la imatge: L'Asta es fa amic del seu dimoni">
+                                <img src="img/moment-7.jpg" alt="Captura dels episodis 169 i 170: l'Asta davant del dimoni de l'antimàgia" width="1280" height="720" loading="lazy">
                             </button>
-                            <figcaption>Switch i VLAN</figcaption>
+                            <figcaption>L'Asta es fa amic del seu dimoni</figcaption>
                         </figure>
                     </li>
                     <li class="galeria-element">
                         <figure>
-                            <button type="button" class="ampliar" aria-label="Amplia la imatge: Codi HTML i CSS">
-                                <img src="img/codi-web.svg" alt="Editor de codi amb un menú HTML i la regla CSS display flex" width="800" height="600" loading="lazy">
+                            <button type="button" class="ampliar" aria-label="Amplia la imatge: La Noelle desperta la Valquíria Sagrada">
+                                <img src="img/moment-8.jpg" alt="Captura de la nova temporada: la Noelle amb la forma de Valquíria Sagrada" width="1280" height="720" loading="lazy">
                             </button>
-                            <figcaption>Codi HTML i CSS</figcaption>
+                            <figcaption>La Noelle desperta la Valquíria Sagrada</figcaption>
                         </figure>
                     </li>
                 </ul>
+                <p class="nota">Les imatges són propietat dels seus autors (Yūki Tabata, Shueisha i Studio Pierrot) i s'utilitzen només amb finalitat educativa.</p>
             </section>
 
             <!-- Visor de la imatge ampliada (s'obre amb JavaScript) -->
             <dialog class="visor" id="visor" aria-labelledby="visor-titol">
-                <img src="img/servidors.svg" alt="" id="visor-imatge" width="800" height="600">
+                <img src="img/moment-1.jpg" alt="" id="visor-imatge" width="1280" height="720">
                 <div class="visor-peu">
                     <p id="visor-titol">Imatge ampliada</p>
-                    <button type="button" class="boto" id="visor-tancar">Tanca</button>
+                    <div class="visor-botons">
+                        <button type="button" class="boto boto-secundari" id="visor-anterior" aria-label="Imatge anterior">←</button>
+                        <button type="button" class="boto boto-secundari" id="visor-seguent" aria-label="Imatge següent">→</button>
+                        <button type="button" class="boto" id="visor-tancar">Tanca</button>
+                    </div>
                 </div>
             </dialog>
         </div>
@@ -129,26 +137,27 @@
     <!-- ===== PEU DE PÀGINA COMÚ ===== -->
     <footer class="peu">
         <div class="contenidor">
-            <section class="peu-bloc" aria-labelledby="peu-autor">
-                <h2 id="peu-autor">Juan Limam</h2>
-                <p>Estudiant d'Administració de Sistemes Informàtics en Xarxa (ASIX2) a l'Institut Eugeni d'Ors.</p>
+            <section class="peu-bloc" aria-labelledby="peu-sobre">
+                <h2 id="peu-sobre">Sobre aquesta web</h2>
+                <p>Web de fans no oficial, feta com a projecte de classe. Black Clover és una obra de Yūki Tabata (Shueisha); l'anime és de Studio Pierrot.</p>
             </section>
             <nav class="peu-bloc" aria-labelledby="peu-nav">
                 <h2 id="peu-nav">Navegació</h2>
                 <ul>
                     <li><a href="index.html">Inici</a></li>
-                    <li><a href="projectes.html">Projectes</a></li>
+                    <li><a href="personatges.html">Personatges</a></li>
+                    <li><a href="temporades.html">Temporades</a></li>
+                    <li><a href="moments.html">Millors moments</a></li>
                     <li><a href="galeria.html">Galeria</a></li>
-                    <li><a href="sobre-mi.html">Sobre mi</a></li>
                     <li><a href="contacte.html">Contacte</a></li>
                 </ul>
             </nav>
             <section class="peu-bloc" aria-labelledby="peu-enllacos">
-                <h2 id="peu-enllacos">Enllaços</h2>
+                <h2 id="peu-enllacos">On seguir-la</h2>
                 <ul>
-                    <li><a href="https://github.com/JLimam" target="_blank" rel="noopener">GitHub</a></li>
-                    <li><a href="https://validator.w3.org/" target="_blank" rel="noopener">Validador HTML del W3C</a></li>
-                    <li><a href="https://developer.mozilla.org/ca/" target="_blank" rel="noopener">MDN Web Docs</a></li>
+                    <li><a href="https://www.crunchyroll.com/" target="_blank" rel="noopener">Crunchyroll (anime)</a></li>
+                    <li><a href="https://mangaplus.shueisha.co.jp/" target="_blank" rel="noopener">MANGA Plus (manga)</a></li>
+                    <li><a href="https://github.com/JLimam" target="_blank" rel="noopener">GitHub de l'autor</a></li>
                 </ul>
             </section>
             <p class="peu-credits">

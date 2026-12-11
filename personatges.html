@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <!-- Metaetiqueta viewport: imprescindible perquè les media queries funcionin al mòbil -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Els personatges principals i els dimonis de Black Clover, amb l'explicació de la màgia de cadascun.">
+    <meta name="author" content="Juan Limam">
+    <title>Personatges · Black Clover, web de fans</title>
+    <link rel="icon" href="img/favicon.png" type="image/png">
+    <!-- Full d'estils extern compartit per totes les pàgines -->
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- JavaScript extern; defer = s'executa quan l'HTML ja està carregat -->
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <!-- Enllaç d'accessibilitat: permet saltar el menú amb el teclat -->
+    <a class="salt-contingut" href="#contingut">Salta al contingut principal</a>
+
+    <!-- ===== CAPÇALERA COMUNA ===== -->
+    <header class="capcalera">
+        <div class="contenidor">
+            <a class="logo" href="index.html">
+                <img src="img/logo.jpg" alt="" width="40" height="40">
+                <span>Black Clover</span>
+            </a>
+            <!-- Botó del menú per al mòbil (el fa funcionar js/main.js) -->
+            <button class="boto-menu" type="button" aria-expanded="false" aria-controls="menu-principal">☰ Menú</button>
+            <!-- Menú de navegació principal (igual a totes les pàgines) -->
+            <nav aria-label="Menú principal">
+                <ul class="menu" id="menu-principal">
+                    <li><a href="index.html">Inici</a></li>
+                    <li><a href="personatges.html" aria-current="page">Personatges</a></li>
+                    <li><a href="temporades.html">Temporades</a></li>
+                    <li><a href="moments.html">Millors moments</a></li>
+                    <li><a href="galeria.html">Galeria</a></li>
+                    <li><a href="contacte.html">Contacte</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== CONTINGUT PRINCIPAL ===== -->
+    <main id="contingut">
+        <div class="contenidor">
+
+            <h1>Personatges</h1>
+            <p class="intro-pagina">Els personatges principals i la màgia de cadascun. Tot el que hi ha aquí surt a l'anime (fins a la nova temporada de 2026): no hi ha espòilers del manga.</p>
+
+            <!-- Com funciona la màgia -->
+            <section class="seccio" aria-labelledby="titol-magia">
+                <h2 class="seccio-titol" id="titol-magia">Com funciona la màgia</h2>
+                <p>Cada persona neix amb un tipus de màgia (foc, aigua, vent, llamp…) i una quantitat de poder màgic. El <strong>grimori</strong> recull els encanteris que cada mag aprèn i els fa més potents. Els grimoris normals tenen un trèvol de <strong>tres fulles</strong>; molt pocs en tenen de <strong>quatre</strong>, que són llegendaris, i el de l'Asta en té <strong>cinc</strong>, cosa que es relaciona amb els dimonis.</p>
+            </section>
+
+            <!-- Targetes de personatges amb Flexbox (3 columnes a PC) -->
+            <section class="seccio" aria-labelledby="titol-personatges">
+                <h2 class="seccio-titol" id="titol-personatges">Personatges principals</h2>
+                <!-- Graella amb CSS Grid; js/main.js hi afegeix un filtre per esquadró -->
+                <div class="personatges" data-filtrable>
+                    <article class="personatge" data-grup="black-bulls">
+                        <h3>Asta</h3>
+                        <p class="personatge-meta">Black Bulls</p>
+                        <span class="magia">Màgia: Antimàgia</span>
+                        <p><strong>La seva màgia:</strong> No té màgia pròpia: del seu grimori de cinc fulles en surten espases que anul·len, tallen o rebutgen qualsevol encanteri. Amb el temps aprèn a fer servir el poder del dimoni del grimori i adopta una forma negra molt més forta.</p>
+                        <p>Orfe, sorollós i incansable. Compensa la falta de màgia amb un entrenament físic brutal i vol ser Rei Mag.</p>
+                    </article>
+                    <article class="personatge" data-grup="golden-dawn">
+                        <h3>Yuno</h3>
+                        <p class="personatge-meta">Golden Dawn</p>
+                        <span class="magia">Màgia: Vent</span>
+                        <p><strong>La seva màgia:</strong> Controla el vent amb una facilitat increïble i té un grimori de quatre fulles. L'acompanya la Bell, l'esperit del vent, que multiplica la potència dels seus atacs.</p>
+                        <p>Va créixer amb l'Asta i és el seu gran rival. És tranquil i molt talentós, però igual de decidit.</p>
+                    </article>
+                    <article class="personatge" data-grup="black-bulls">
+                        <h3>Noelle Silva</h3>
+                        <p class="personatge-meta">Black Bulls</p>
+                        <span class="magia">Màgia: Aigua</span>
+                        <p><strong>La seva màgia:</strong> Crea i controla l'aigua. Al principi no l'apuntava bé, però aprèn a fer-la servir per protegir (el Bressol del Drac Marí) i, més endavant, a cobrir-se amb una armadura d'aigua de Valquíria.</p>
+                        <p>Princesa de la família reial Silva. La seva família la menysprea i ella vol demostrar que val molt.</p>
+                    </article>
+                    <article class="personatge" data-grup="black-bulls">
+                        <h3>Yami Sukehiro</h3>
+                        <p class="personatge-meta">Capità dels Black Bulls</p>
+                        <span class="magia">Màgia: Foscor</span>
+                        <p><strong>La seva màgia:</strong> La seva màgia d'obscuritat absorbeix els atacs i, combinada amb la katana, pot tallar fins i tot l'espai. A més, sap llegir el ki, la presència dels altres, per avançar-se als moviments de l'enemic.</p>
+                        <p>Va arribar al regne des del País del Sol quan era petit. Sembla mandrós, però és un capità increïble.</p>
+                    </article>
+                    <article class="personatge" data-grup="black-bulls">
+                        <h3>Luck Voltia</h3>
+                        <p class="personatge-meta">Black Bulls</p>
+                        <span class="magia">Màgia: Llamp</span>
+                        <p><strong>La seva màgia:</strong> Es cobreix el cos de llamps per moure's a una velocitat altíssima i colpejar amb puntades elèctriques. També detecta la màgia dels enemics.</p>
+                        <p>Sempre somriu i només pensa a lluitar. Té una rivalitat d'amics amb en Magna.</p>
+                    </article>
+                    <article class="personatge" data-grup="black-bulls">
+                        <h3>Magna Swing</h3>
+                        <p class="personatge-meta">Black Bulls</p>
+                        <span class="magia">Màgia: Foc</span>
+                        <p><strong>La seva màgia:</strong> Llança boles de foc amb un bat i crea atacs explosius. Com que té poc poder màgic, crea una tècnica pròpia que iguala el poder màgic de tots dos rivals durant el combat.</p>
+                        <p>Plebeu, molt orgullós de ser un Black Bull i un gran mentor per a l'Asta.</p>
+                    </article>
+                    <article class="personatge" data-grup="black-bulls">
+                        <h3>Finral Roulacase</h3>
+                        <p class="personatge-meta">Black Bulls</p>
+                        <span class="magia">Màgia: Espai</span>
+                        <p><strong>La seva màgia:</strong> Obre portals per teletransportar persones d'un lloc a un altre. És la màgia de transport més útil de l'esquadró, encara que al principi no té cap atac.</p>
+                        <p>Noble que va renunciar a la seva família. Té un germà petit, en Langris, que el menysprea.</p>
+                    </article>
+                    <article class="personatge" data-grup="black-bulls">
+                        <h3>Vanessa Enoteca</h3>
+                        <p class="personatge-meta">Black Bulls</p>
+                        <span class="magia">Màgia: Fil</span>
+                        <p><strong>La seva màgia:</strong> Crea fils màgics per lligar, curar ferides o controlar moviments. El seu poder més especial és el Fil Vermell del Destí, que pot canviar el resultat d'una situació.</p>
+                        <p>Bruixa que va fugir del Bosc de les Bruixes. Li agrada molt beure i és com una germana gran per a tothom.</p>
+                    </article>
+                    <article class="personatge" data-grup="black-bulls">
+                        <h3>Secre Swallowtail</h3>
+                        <p class="personatge-meta">Black Bulls</p>
+                        <span class="magia">Màgia: Segellament</span>
+                        <p><strong>La seva màgia:</strong> Pot segellar encanteris, ferides i fins i tot persones. Durant molt de temps viu en forma d'ocell, i tothom la coneix com en Nero.</p>
+                        <p>Durant molts episodis sembla només la mascota de l'Asta, però amaga un passat molt important.</p>
+                    </article>
+                    <article class="personatge" data-grup="black-bulls">
+                        <h3>Charmy Pappitson</h3>
+                        <p class="personatge-meta">Black Bulls</p>
+                        <span class="magia">Màgia: Cotó</span>
+                        <p><strong>La seva màgia:</strong> Crea núvols i ovelles de cotó que li serveixen per volar, protegir-se o atrapar enemics. Les seves ovelles cuineres preparen menjar que recupera el poder màgic dels companys.</p>
+                        <p>Petita, sempre té gana i només pensa en menjar. Es pren molt seriosament la cuina.</p>
+                    </article>
+                    <article class="personatge" data-grup="golden-dawn">
+                        <h3>Mimosa Vermillion</h3>
+                        <p class="personatge-meta">Golden Dawn</p>
+                        <span class="magia">Màgia: Plantes</span>
+                        <p><strong>La seva màgia:</strong> Fa créixer plantes per atacar, protegir o orientar-se. La seva especialitat és la màgia curativa: pot tancar ferides que semblen impossibles de curar.</p>
+                        <p>Cosina de la Noelle i noble de la família Vermillion. És amable, una mica despistada i admira molt l'Asta.</p>
+                    </article>
+                    <article class="personatge" data-grup="altres">
+                        <h3>Julius Novachrono</h3>
+                        <p class="personatge-meta">Rei Mag</p>
+                        <span class="magia">Màgia: Temps</span>
+                        <p><strong>La seva màgia:</strong> Pot accelerar, aturar o guardar el temps, i fer-lo servir tant per atacar com per curar-se. És una de les màgies més poderoses del regne.</p>
+                        <p>La màxima autoritat dels Cavallers Màgics. Li encanta descobrir màgies noves i creu en l'Asta.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Els dimonis -->
+            <section class="seccio" aria-labelledby="titol-dimonis">
+                <h2 class="seccio-titol" id="titol-dimonis">Els dimonis</h2>
+                <p>Els dimonis són éssers del món inferior molt més poderosos que els humans. No poden actuar lliurement al món dels humans, així que necessiten algú que els faci de recipient o que faci un pacte amb ells.</p>
+                <div class="personatges">
+                    <article class="personatge dimoni">
+                        <h3>Liebe</h3>
+                        <p class="personatge-meta">Dimoni del grimori de l'Asta</p>
+                        <span class="magia">Màgia: Antimàgia</span>
+                        <p>És el dimoni de l'antimàgia, el que dona poder al grimori de cinc fulles. Al món dels dimonis era el més menyspreat perquè, com l'Asta, no tenia màgia. Després d'enfrontar-s'hi, l'Asta en lloc de dominar-lo decideix fer-se'n amic.</p>
+                    </article>
+                    <article class="personatge dimoni">
+                        <h3>Zagred</h3>
+                        <p class="personatge-meta">Dimoni de la història dels elfs</p>
+                        <span class="magia">Màgia: Paraules</span>
+                        <p>És el dimoni que hi ha darrere del conflicte entre humans i elfs. Manipula tots dos bàndols perquè es destrueixin entre ells, i és un dels enemics més perillosos de la sèrie.</p>
+                    </article>
+                    <article class="personatge dimoni">
+                        <h3>Megicula</h3>
+                        <p class="personatge-meta">Dimoni lligat a la Vanica</p>
+                        <span class="magia">Màgia: Maledicció</span>
+                        <p>Fa servir màgia de maledicció i va maleir la princesa Lolopechka del Regne del Cor. Viu dins de la Vanica, de l'Spade Kingdom, i és un dels grans enemics de la nova temporada.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Els esquadrons més importants -->
+            <section class="seccio" aria-labelledby="titol-esquadrons">
+                <h2 class="seccio-titol" id="titol-esquadrons">Els esquadrons</h2>
+                <p>Els Cavallers Màgics es divideixen en esquadrons, cadascun amb el seu capità. Els dos que més surten són:</p>
+                <ul>
+                    <li><strong>Black Bulls:</strong> l'esquadró amb pitjor fama del regne, ple de membres problemàtics però molt units. És on entra l'Asta.</li>
+                    <li><strong>Golden Dawn:</strong> l'esquadró amb més prestigi, format per mags d'elit. És on entra en Yuno.</li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <!-- ===== PEU DE PÀGINA COMÚ ===== -->
+    <footer class="peu">
+        <div class="contenidor">
+            <section class="peu-bloc" aria-labelledby="peu-sobre">
+                <h2 id="peu-sobre">Sobre aquesta web</h2>
+                <p>Web de fans no oficial, feta com a projecte de classe. Black Clover és una obra de Yūki Tabata (Shueisha); l'anime és de Studio Pierrot.</p>
+            </section>
+            <nav class="peu-bloc" aria-labelledby="peu-nav">
+                <h2 id="peu-nav">Navegació</h2>
+                <ul>
+                    <li><a href="index.html">Inici</a></li>
+                    <li><a href="personatges.html">Personatges</a></li>
+                    <li><a href="temporades.html">Temporades</a></li>
+                    <li><a href="moments.html">Millors moments</a></li>
+                    <li><a href="galeria.html">Galeria</a></li>
+                    <li><a href="contacte.html">Contacte</a></li>
+                </ul>
+            </nav>
+            <section class="peu-bloc" aria-labelledby="peu-enllacos">
+                <h2 id="peu-enllacos">On seguir-la</h2>
+                <ul>
+                    <li><a href="https://www.crunchyroll.com/" target="_blank" rel="noopener">Crunchyroll (anime)</a></li>
+                    <li><a href="https://mangaplus.shueisha.co.jp/" target="_blank" rel="noopener">MANGA Plus (manga)</a></li>
+                    <li><a href="https://github.com/JLimam" target="_blank" rel="noopener">GitHub de l'autor</a></li>
+                </ul>
+            </section>
+            <p class="peu-credits">
+                &copy; 2026 Juan Limam · M0373 Llenguatges de Marques · RA2 P2 Projecte Web · Disseny propi
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

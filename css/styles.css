@@ -1,46 +1,56 @@
 /* ==========================================================================
-   Portafolis de Juan Limam · M0373 RA2 P2 Projecte Web
-   Full d'estils extern compartit per les cinc pàgines.
+   Black Clover · Web de fans · M0373 RA2 P2 Projecte Web (Juan Limam)
+   Full d'estils extern compartit per les sis pàgines.
    Disseny propi (no parteix de cap plantilla externa).
+   Colors inspirats en la sèrie: negre, vermell i daurat.
+
+   Enfocament MOBILE FIRST: els estils base són per al mòbil i les
+   media queries amb min-width amplien el disseny:
+     · base ............ mòbil (fins a 480px)
+     · min-width 481px . tauleta
+     · min-width 769px . ordinador
 
    Índex:
-     1. Variables (colors, tipografia, mides)
+     1. Variables
      2. Reset i estils base
-     3. Utilitats i accessibilitat
-     4. Capçalera i menú de navegació (Flexbox)
-     5. Layout general: main, seccions, peu de pàgina
-     6. Portada (hero) i targetes
-     7. Projectes
-     8. Taula
-     9. Galeria d'imatges
-    10. Sobre mi
-    11. Formulari de contacte
-    12. Media queries: tauleta (768px) i mòbil (480px)
+     3. Utilitats, botons i accessibilitat
+     4. Capçalera, menú i botó hamburguesa
+     5. Layout general i peu de pàgina
+     6. Portada (hero), fitxa lateral i targetes
+     7. Personatges (Grid) i filtre
+     8. Millors moments
+     9. Taula
+    10. Galeria d'imatges i visor
+    11. Cronologia
+    12. Formulari
+    13. Botó "tornar a dalt" i animacions
+    14. Media queries (tauleta i ordinador)
    ========================================================================== */
 
 
 /* 1. VARIABLES ============================================================= */
-/* Les variables CSS centralitzen la paleta: si canvio un color aquí,
-   canvia a tot el lloc. */
+/* Tots els colors, fonts i mides estan aquí: si en canvio un, canvia a tot arreu */
 :root {
-    --color-primari: #14213d;      /* blau marí: capçalera i títols */
-    --color-secundari: #1f3a68;    /* blau mitjà: fons destacats */
-    --color-accent: #f26b38;       /* taronja: enllaços actius i botons */
-    --color-accent-fosc: #c94d1c;  /* taronja fosc per a :hover (més contrast) */
-    --color-ok: #1e8a52;
-    --color-error: #c0392b;
-    --color-fons: #f4f6fb;
-    --color-superficie: #ffffff;
-    --color-text: #1d2433;
-    --color-text-suau: #4a5568;
-    --color-vora: #d5dce8;
+    --color-primari: #08080b;      /* negre: capçalera i peu */
+    --color-secundari: #7a0f1f;    /* vermell fosc: capçalera de la taula */
+    --color-accent: #c8102e;       /* vermell: botons i pàgina activa */
+    --color-accent-fosc: #9b0c24;  /* vermell més fosc per a :hover */
+    --color-or: #e0b84f;           /* daurat: enllaços i detalls */
+    --color-ok: #3ecf8e;
+    --color-error: #ff6b6b;
+    --color-fons: #111115;
+    --color-superficie: #1b1b22;
+    --color-text: #ececf1;
+    --color-text-suau: #b4b4c2;
+    --color-vora: #2e2e38;
 
-    --font-base: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
-    --font-codi: Consolas, "Courier New", monospace;
+    --font-base: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    --font-titols: Georgia, "Times New Roman", serif;
 
     --amplada-max: 1100px;
-    --radi: 12px;
-    --ombra: 0 1px 3px rgba(20, 33, 61, 0.08);
+    --espai: 1rem;
+    --radi: 10px;
+    --ombra: 0 2px 6px rgba(0, 0, 0, 0.35);
     --transicio: 0.3s ease;
 }
 
@@ -49,15 +59,19 @@
 *,
 *::before,
 *::after {
-    box-sizing: border-box;     /* padding i border inclosos a l'amplada */
+    box-sizing: border-box;        /* padding i vora inclosos a l'amplada */
 }
 
 html {
     scroll-behavior: smooth;
 }
 
+/* El body és un contenidor flex en columna: així el peu queda sempre a baix */
 body {
     margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     font-family: var(--font-base);
     font-size: 1rem;
     line-height: 1.6;
@@ -65,82 +79,77 @@ body {
     background-color: var(--color-fons);
 }
 
-/* Footer sempre al final de la finestra: body en columna (Flexbox) */
-body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-}
-
 h1,
 h2,
 h3 {
+    font-family: var(--font-titols);
     line-height: 1.25;
     margin: 0 0 0.6em;
 }
 
-h1 { font-size: 2.4rem; }
-h2 { font-size: 1.8rem; }
-h3 { font-size: 1.25rem; }
+/* Mides de títol per a mòbil (s'amplien a les media queries) */
+h1 { font-size: 1.8rem; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.15rem; }
 
 p {
     margin: 0 0 1em;
 }
 
 img {
-    max-width: 100%;            /* les imatges mai desborden el contenidor */
+    max-width: 100%;               /* les imatges mai surten del contenidor */
     height: auto;
     display: block;
 }
 
 a {
-    color: var(--color-accent-fosc);
+    color: var(--color-or);
     text-decoration-thickness: 2px;
     text-underline-offset: 3px;
+    transition: color var(--transicio);
 }
 
 a:hover {
-    color: var(--color-accent);
+    color: #fff;
 }
 
-/* Focus visible i coherent per a la navegació amb teclat */
+/* Focus visible per a la navegació amb teclat */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-    outline: 3px solid var(--color-accent);
+    outline: 3px solid var(--color-or);
     outline-offset: 3px;
 }
 
 code {
-    font-family: var(--font-codi);
+    font-family: Consolas, "Courier New", monospace;
     background-color: var(--color-vora);
     padding: 0.1em 0.35em;
     border-radius: 4px;
-    font-size: 0.9em;
 }
 
 
-/* 3. UTILITATS I ACCESSIBILITAT =========================================== */
-/* Contenidor centrat reutilitzable */
+/* 3. UTILITATS, BOTONS I ACCESSIBILITAT =================================== */
+/* Contenidor centrat que limita l'amplada del contingut */
 .contenidor {
     width: 100%;
     max-width: var(--amplada-max);
     margin: 0 auto;
-    padding: 0 1.5rem;
+    padding: 0 var(--espai);
 }
 
-/* Enllaç "Salta al contingut": ocult fins que rep el focus amb el teclat */
+/* Enllaç "Salta al contingut": amagat fins que rep el focus amb el teclat */
 .salt-contingut {
     position: absolute;
     left: 1rem;
     top: -4rem;
-    background-color: var(--color-accent);
-    color: #fff;
+    z-index: 100;
     padding: 0.6rem 1rem;
     border-radius: 0 0 8px 8px;
-    z-index: 100;
+    background-color: var(--color-accent);
+    color: #fff;
     transition: top var(--transicio);
 }
 
@@ -149,7 +158,7 @@ code {
     color: #fff;
 }
 
-/* Text només per a lectors de pantalla */
+/* Text que només llegeixen els lectors de pantalla */
 .nomes-lector {
     position: absolute;
     width: 1px;
@@ -169,9 +178,10 @@ code {
     color: #fff;
     font: inherit;
     font-weight: 600;
+    text-align: center;
     text-decoration: none;
     cursor: pointer;
-    transition: background-color var(--transicio);
+    transition: background-color var(--transicio), border-color var(--transicio);
 }
 
 .boto:hover,
@@ -186,25 +196,39 @@ code {
     color: inherit;
 }
 
-.boto-secundari:hover,
-.boto-secundari:focus-visible {
-    color: #fff;
+/* Avís destacat (formulari demostratiu i espòilers) */
+.avis {
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+    padding: 1rem 1.2rem;
+    border-left: 5px solid var(--color-accent);
+    border-radius: 8px;
+    background-color: rgba(200, 16, 46, 0.15);
+}
+
+.avis p {
+    margin: 0;
 }
 
 
-/* 4. CAPÇALERA I MENÚ ===================================================== */
+/* 4. CAPÇALERA, MENÚ I BOTÓ HAMBURGUESA =================================== */
 .capcalera {
     background-color: var(--color-primari);
-    color: #fff;
+    border-bottom: 3px solid var(--color-accent);
 }
 
-/* Flexbox: logotip a l'esquerra i menú a la dreta */
+/* Flexbox: logo a l'esquerra i botó del menú a la dreta; el menú baixa a una
+   línia nova (flex-wrap) quan no hi cap */
 .capcalera .contenidor {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    min-height: 70px;
+    gap: 0.5rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
 }
 
 .logo {
@@ -212,37 +236,76 @@ code {
     align-items: center;
     gap: 0.6rem;
     color: #fff;
-    text-decoration: none;
+    font-family: var(--font-titols);
+    font-size: 1.2rem;
     font-weight: 700;
-    font-size: 1.15rem;
+    text-decoration: none;
+}
+
+.logo:hover {
+    color: var(--color-or);
 }
 
 .logo img {
     width: 40px;
     height: 40px;
+    border: 2px solid var(--color-accent);
+    border-radius: 8px;
 }
 
-.logo:hover {
+/* Botó hamburguesa: només es fa servir al mòbil i quan hi ha JavaScript */
+.boto-menu {
+    display: none;
+    padding: 0.4rem 0.8rem;
+    border: 2px solid var(--color-vora);
+    border-radius: 6px;
+    background: none;
     color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
 }
 
-/* Menú horitzontal amb Flexbox */
+.boto-menu:hover {
+    border-color: var(--color-or);
+}
+
+.js .boto-menu {
+    display: block;
+}
+
+/* El nav ocupa tota l'amplada (segona línia de la capçalera) */
+.capcalera nav {
+    flex-basis: 100%;
+}
+
+/* Menú vertical al mòbil: un enllaç per línia, fàcil de tocar amb el dit */
 .menu {
     display: flex;
-    align-items: center;
+    flex-direction: column;
     gap: 0.25rem;
-    list-style: none;
     margin: 0;
     padding: 0;
+    list-style: none;
+}
+
+/* Amb JavaScript, el menú del mòbil està plegat fins que es prem el botó */
+.js .menu {
+    display: none;
+}
+
+.js .menu.obert {
+    display: flex;
 }
 
 .menu a {
     display: block;
-    padding: 0.5rem 0.9rem;
+    padding: 0.7rem 1rem;
     border-radius: 8px;
     color: #e6ebf3;
-    text-decoration: none;
     font-weight: 500;
+    text-align: center;
+    text-decoration: none;
     transition: background-color var(--transicio), color var(--transicio);
 }
 
@@ -252,29 +315,29 @@ code {
     color: #fff;
 }
 
-/* Pàgina actual: marcada amb aria-current="page" a l'HTML */
+/* Pàgina actual, marcada amb aria-current="page" a l'HTML */
 .menu a[aria-current="page"] {
     background-color: var(--color-accent);
     color: #fff;
 }
 
 
-/* 5. LAYOUT GENERAL ======================================================= */
+/* 5. LAYOUT GENERAL I PEU DE PÀGINA ======================================= */
 main {
-    flex: 1;                     /* ocupa l'espai sobrant i empeny el footer */
-    padding: 2.5rem 0 3rem;
+    flex: 1;                       /* ocupa l'espai sobrant i empeny el peu */
+    padding: 1.5rem 0 3rem;
 }
 
 .seccio {
     margin-bottom: 3rem;
 }
 
+/* Línia daurada sota els títols de secció (pseudoelement ::after) */
 .seccio-titol {
     position: relative;
     padding-bottom: 0.4rem;
 }
 
-/* Línia decorativa sota els títols de secció */
 .seccio-titol::after {
     content: "";
     position: absolute;
@@ -283,103 +346,134 @@ main {
     width: 60px;
     height: 4px;
     border-radius: 2px;
-    background-color: var(--color-accent);
+    background-color: var(--color-or);
 }
 
 .intro-pagina {
     max-width: 70ch;
-    font-size: 1.1rem;
+    color: var(--color-text-suau);
+    font-size: 1.05rem;
+}
+
+.nota {
+    font-size: 0.9rem;
     color: var(--color-text-suau);
 }
 
-/* Peu de pàgina amb tres columnes Flexbox */
+/* Peu de pàgina: al mòbil els blocs van un sota l'altre */
 .peu {
+    padding: 2rem 0 1rem;
+    border-top: 3px solid var(--color-accent);
     background-color: var(--color-primari);
     color: #cfd8e6;
-    padding: 2rem 0 1rem;
     font-size: 0.95rem;
 }
 
 .peu .contenidor {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+    flex-direction: column;
     gap: 1.5rem;
+    text-align: center;
 }
 
 .peu h2 {
-    font-size: 1.05rem;
-    color: #fff;
     margin-bottom: 0.5rem;
+    color: #fff;
+    font-size: 1.05rem;
 }
 
 .peu ul {
-    list-style: none;
     margin: 0;
     padding: 0;
-}
-
-.peu a {
-    color: #ffb08f;
-}
-
-.peu a:hover {
-    color: #fff;
-}
-
-.peu-bloc {
-    flex: 1 1 220px;
+    list-style: none;
 }
 
 .peu-credits {
-    flex-basis: 100%;
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
     padding-top: 1rem;
-    margin-top: 0.5rem;
-    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
     font-size: 0.85rem;
+    text-align: center;
 }
 
 
-/* 6. PORTADA (HERO) I TARGETES ============================================ */
-/* Hero amb Flexbox: text a l'esquerra, imatge a la dreta */
+/* 6. PORTADA (HERO), FITXA LATERAL I TARGETES ============================= */
+/* Hero: al mòbil text i pòster en columna i centrats */
 .hero {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 3rem;
-    background-color: var(--color-superficie);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    padding: 1.5rem;
     border: 1px solid var(--color-vora);
     border-radius: var(--radi);
-    padding: 2.5rem;
-    margin-bottom: 3rem;
-}
-
-.hero-text {
-    flex: 1 1 60%;
+    background: linear-gradient(135deg, #1b1b22 0%, #2a0a10 100%);
+    text-align: center;
 }
 
 .hero-text p {
-    font-size: 1.1rem;
     color: var(--color-text-suau);
+    font-size: 1.05rem;
 }
 
 .hero-accions {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 1rem;
     margin-top: 1.5rem;
 }
 
 .hero-imatge {
-    flex: 0 0 200px;
+    width: 100%;
+    max-width: 280px;              /* el pòster no creix més que la seva mida real */
 }
 
 .hero-imatge img {
-    border-radius: 50%;
-    border: 4px solid var(--color-accent);
+    width: 100%;
+    aspect-ratio: 310 / 420;       /* proporció original del pòster */
+    object-fit: cover;             /* no es deforma */
+    border: 3px solid var(--color-or);
+    border-radius: var(--radi);
 }
 
-/* Graella de targetes amb Flexbox i flex-wrap */
+/* Text + fitxa lateral (aside): al mòbil un sota l'altre */
+.dues-columnes {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.fitxa {
+    padding: 1.5rem;
+    border: 1px solid var(--color-vora);
+    border-radius: var(--radi);
+    background-color: var(--color-superficie);
+    box-shadow: var(--ombra);
+}
+
+.fitxa h2 {
+    color: var(--color-or);
+    font-size: 1.2rem;
+}
+
+.fitxa dl {
+    margin: 0;
+}
+
+.fitxa dt {
+    color: var(--color-text-suau);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.fitxa dd {
+    margin: 0 0 0.8rem;
+}
+
+/* Targetes d'accés ràpid: Flexbox amb flex-wrap (1 columna al mòbil) */
 .targetes {
     display: flex;
     flex-wrap: wrap;
@@ -387,83 +481,184 @@ main {
 }
 
 .targeta {
-    flex: 1 1 calc(25% - 1.5rem);   /* 4 columnes a PC */
-    min-width: 200px;
-    background-color: var(--color-superficie);
+    flex: 1 1 100%;
+    padding: 1.5rem;
     border: 1px solid var(--color-vora);
     border-radius: var(--radi);
-    padding: 1.5rem;
+    background-color: var(--color-superficie);
     box-shadow: var(--ombra);
-    transition: border-color var(--transicio);
+    transition: border-color var(--transicio), transform var(--transicio);
 }
 
-/* :hover: la vora de la targeta canvia de color */
 .targeta:hover {
     border-color: var(--color-accent);
+    transform: translateY(-4px);
 }
 
-/* Llista de competències en format "píndola" */
+/* Etiquetes en forma de píndola */
 .etiquetes {
     display: flex;
     flex-wrap: wrap;
     gap: 0.6rem;
-    list-style: none;
-    padding: 0;
     margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 .etiquetes li {
-    background-color: var(--color-superficie);
+    padding: 0.35rem 0.9rem;
     border: 1px solid var(--color-vora);
     border-radius: 999px;
-    padding: 0.35rem 0.9rem;
+    background-color: var(--color-superficie);
     font-size: 0.95rem;
 }
 
 
-/* 7. PROJECTES ============================================================ */
-.projectes {
+/* 7. PERSONATGES (GRID) I FILTRE ========================================== */
+/* Botons del filtre (els afegeix JavaScript) */
+.filtre {
     display: flex;
     flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.filtre button {
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--color-vora);
+    border-radius: 999px;
+    background-color: var(--color-superficie);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color var(--transicio), border-color var(--transicio);
+}
+
+.filtre button:hover {
+    border-color: var(--color-or);
+}
+
+.filtre button[aria-pressed="true"] {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: #fff;
+}
+
+/* Graella de personatges amb CSS Grid: 1 columna al mòbil */
+.personatges {
+    display: grid;
+    grid-template-columns: 1fr;
     gap: 1.5rem;
 }
 
-.projecte {
-    flex: 1 1 calc(50% - 1.5rem);   /* 2 columnes a PC */
-    display: flex;                   /* imatge + text en fila */
+.personatge {
+    padding: 1.5rem;
+    border: 1px solid var(--color-vora);
+    border-top: 4px solid var(--color-accent);
+    border-radius: var(--radi);
     background-color: var(--color-superficie);
+    box-shadow: var(--ombra);
+    transition: border-color var(--transicio);
+}
+
+.personatge:hover {
+    border-color: var(--color-or);
+}
+
+/* Classe que afegeix el filtre per amagar una targeta */
+.personatge.amagat {
+    display: none;
+}
+
+.personatge h3 {
+    margin-bottom: 0.3rem;
+    color: var(--color-or);
+}
+
+.personatge-meta {
+    color: var(--color-text-suau);
+    font-size: 0.9rem;
+}
+
+/* Els dimonis es diferencien amb la vora daurada */
+.dimoni {
+    border-top-color: var(--color-or);
+    background: linear-gradient(160deg, #1b1b22 60%, #2a1a0a 100%);
+}
+
+/* Etiqueta amb el tipus de màgia */
+.magia {
+    display: inline-block;
+    margin-bottom: 0.8rem;
+    padding: 0.15rem 0.7rem;
+    border: 1px solid var(--color-accent);
+    border-radius: 999px;
+    background-color: rgba(200, 16, 46, 0.2);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+
+/* 8. MILLORS MOMENTS ====================================================== */
+/* Cada moment és un article Flexbox: al mòbil imatge a dalt i text a sota */
+.moments {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.moment {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.25rem;
     border: 1px solid var(--color-vora);
     border-radius: var(--radi);
-    overflow: hidden;
+    background-color: var(--color-superficie);
     box-shadow: var(--ombra);
 }
 
-.projecte img {
-    flex: 0 0 38%;
-    min-width: 0;                    /* permet que la imatge s'encongeixi al 38% */
-    height: auto;
-    object-fit: cover;               /* omple l'espai sense deformar */
+.moment-imatge {
+    margin: 0;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radi);
 }
 
-.projecte-cos {
+.moment-imatge img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.moment:hover .moment-imatge img {
+    transform: scale(1.05);
+}
+
+.moment-text {
     flex: 1;
-    padding: 1.25rem 1.5rem;
 }
 
-.projecte-cos h3 {
-    color: var(--color-secundari);
+.moment-text h3 {
+    margin-bottom: 0.3rem;
+    color: var(--color-or);
 }
 
-.projecte-meta {
-    font-size: 0.9rem;
-    color: var(--color-text-suau);
+/* Número gran del rànquing */
+.moment-num {
+    color: var(--color-accent);
+    font-family: var(--font-titols);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
 }
 
 
-/* 8. TAULA ================================================================ */
-/* Contenidor amb scroll horitzontal per si la taula no hi cap */
+/* 9. TAULA ================================================================ */
 .taula-contenidor {
-    overflow-x: auto;
+    overflow-x: auto;              /* scroll horitzontal si no hi cap */
     border-radius: var(--radi);
     box-shadow: var(--ombra);
 }
@@ -472,89 +667,81 @@ main {
     width: 100%;
     border-collapse: collapse;
     background-color: var(--color-superficie);
-    font-size: 0.98rem;
 }
 
 .taula caption {
-    caption-side: top;
-    text-align: left;
-    font-weight: 600;
     padding: 0 0 0.75rem;
     color: var(--color-text-suau);
+    font-weight: 600;
+    text-align: left;
 }
 
 .taula th,
 .taula td {
     padding: 0.85rem 1rem;
-    text-align: left;
     border-bottom: 1px solid var(--color-vora);
+    text-align: left;
 }
 
 /* Capçalera diferenciada visualment */
 .taula thead th {
     background-color: var(--color-secundari);
     color: #fff;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
     font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
 }
 
 /* Files alternes (zebra) amb :nth-child */
 .taula tbody tr:nth-child(even) {
-    background-color: rgba(78, 168, 222, 0.08);
+    background-color: rgba(255, 255, 255, 0.03);
 }
 
-/* Efecte :hover a les files sense perdre llegibilitat */
+/* :hover a les files sense perdre llegibilitat */
 .taula tbody tr {
     transition: background-color var(--transicio);
 }
 
 .taula tbody tr:hover {
-    background-color: rgba(242, 107, 56, 0.14);
+    background-color: rgba(200, 16, 46, 0.18);
 }
 
-.taula tbody th {
-    font-weight: 600;
-}
-
-/* Indicador d'estat */
 .estat {
     display: inline-block;
     padding: 0.15rem 0.6rem;
     border-radius: 999px;
+    color: #fff;
     font-size: 0.85rem;
     font-weight: 600;
-    color: #fff;
 }
 
-.estat-acabat { background-color: var(--color-ok); }
-.estat-curs { background-color: var(--color-accent-fosc); }
+.estat-acabat { background-color: #2f7d58; }
+.estat-curs { background-color: var(--color-accent); }
 
 
-/* 9. GALERIA D'IMATGES ==================================================== */
-/* Galeria amb Flexbox: 4 columnes a PC, 2 a tauleta, 1 a mòbil */
+/* 10. GALERIA D'IMATGES I VISOR =========================================== */
+/* Galeria amb Flexbox: 1 columna al mòbil, 2 a tauleta i 4 a PC */
 .galeria {
     display: flex;
     flex-wrap: wrap;
     gap: 1.25rem;
-    list-style: none;
     margin: 0;
     padding: 0;
+    list-style: none;
 }
 
 .galeria-element {
-    flex: 1 1 calc(25% - 1.25rem);
+    flex: 1 1 100%;
     min-width: 0;
 }
 
 .galeria figure {
-    position: relative;              /* referència per a la superposició */
+    position: relative;            /* referència per al text superposat */
     margin: 0;
+    overflow: hidden;              /* retalla la imatge quan fa zoom */
+    aspect-ratio: 4 / 3;           /* totes amb la mateixa proporció */
     border-radius: var(--radi);
-    overflow: hidden;                /* retalla la imatge en fer zoom */
     box-shadow: var(--ombra);
-    aspect-ratio: 4 / 3;             /* mateixa proporció per a totes */
 }
 
 .galeria button {
@@ -570,26 +757,26 @@ main {
 .galeria img {
     width: 100%;
     height: 100%;
-    object-fit: cover;               /* no es deformen */
+    object-fit: cover;             /* omple sense deformar */
     transition: transform 0.5s ease, filter 0.5s ease;
 }
 
-/* Text superposat sobre la imatge */
+/* Text superposat que puja des de baix */
 .galeria figcaption {
     position: absolute;
     left: 0;
     right: 0;
     bottom: 0;
     padding: 0.8rem 1rem;
-    background: linear-gradient(transparent, rgba(11, 18, 32, 0.92));
+    background: linear-gradient(transparent, rgba(11, 11, 16, 0.92));
     color: #fff;
     font-weight: 600;
-    transform: translateY(100%);     /* amagat a sota */
+    transform: translateY(100%);
     transition: transform var(--transicio);
     pointer-events: none;
 }
 
-/* Efecte: zoom + superposició de text en passar el ratolí o amb focus */
+/* Efecte: zoom + text en passar el ratolí o amb el focus del teclat */
 .galeria figure:hover img,
 .galeria figure:focus-within img {
     transform: scale(1.08);
@@ -601,9 +788,9 @@ main {
     transform: translateY(0);
 }
 
-/* Visualització ampliada (element <dialog> controlat amb JavaScript) */
+/* Visor de la imatge ampliada (<dialog>, controlat amb JavaScript) */
 .visor {
-    max-width: min(90vw, 900px);
+    max-width: min(92vw, 1000px);
     padding: 0;
     border: 0;
     border-radius: var(--radi);
@@ -612,7 +799,7 @@ main {
 }
 
 .visor::backdrop {
-    background-color: rgba(11, 18, 32, 0.85);
+    background-color: rgba(5, 5, 8, 0.88);
 }
 
 .visor img {
@@ -621,9 +808,10 @@ main {
 
 .visor-peu {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 1rem;
+    justify-content: space-between;
+    gap: 0.75rem;
     padding: 0.8rem 1rem;
 }
 
@@ -632,56 +820,22 @@ main {
     font-weight: 600;
 }
 
-
-/* 10. SOBRE MI ============================================================ */
-/* Dues columnes: contingut principal + aside lateral */
-.sobre-mi {
+.visor-botons {
     display: flex;
-    gap: 2.5rem;
-    align-items: flex-start;
+    gap: 0.5rem;
 }
 
-.sobre-mi-text {
-    flex: 1 1 65%;
+.visor-botons .boto {
+    padding: 0.5rem 1rem;
 }
 
-.fitxa {
-    flex: 1 1 30%;
-    background-color: var(--color-superficie);
-    border: 1px solid var(--color-vora);
-    border-radius: var(--radi);
-    padding: 1.5rem;
-    box-shadow: var(--ombra);
-}
 
-.fitxa img {
-    width: 140px;
-    border-radius: 50%;
-    margin: 0 auto 1rem;
-}
-
-.fitxa dl {
-    margin: 0;
-}
-
-.fitxa dt {
-    font-weight: 700;
-    color: var(--color-text-suau);
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-}
-
-.fitxa dd {
-    margin: 0 0 0.8rem;
-}
-
-/* Línia de temps de la formació */
+/* 11. CRONOLOGIA ========================================================== */
 .cronologia {
-    list-style: none;
     margin: 0;
     padding: 0 0 0 1.5rem;
-    border-left: 3px solid var(--color-accent);
+    border-left: 3px solid var(--color-or);
+    list-style: none;
 }
 
 .cronologia li {
@@ -689,6 +843,7 @@ main {
     margin-bottom: 1.2rem;
 }
 
+/* Punt de la línia de temps (pseudoelement ::before) */
 .cronologia li::before {
     content: "";
     position: absolute;
@@ -696,46 +851,31 @@ main {
     top: 0.45rem;
     width: 15px;
     height: 15px;
+    border: 3px solid var(--color-or);
     border-radius: 50%;
-    background-color: var(--color-superficie);
-    border: 3px solid var(--color-accent);
+    background-color: var(--color-fons);
 }
 
 .cronologia time {
-    font-weight: 700;
     color: var(--color-text-suau);
+    font-weight: 700;
 }
 
 
-/* 11. FORMULARI =========================================================== */
-.avis {
-    display: flex;
-    gap: 0.8rem;
-    align-items: flex-start;
-    background-color: rgba(242, 107, 56, 0.12);
-    border-left: 5px solid var(--color-accent);
-    border-radius: 8px;
-    padding: 1rem 1.2rem;
-    margin-bottom: 2rem;
-}
-
-.avis p {
-    margin: 0;
-}
-
+/* 12. FORMULARI =========================================================== */
 .formulari {
-    background-color: var(--color-superficie);
+    max-width: 760px;
+    padding: 1.25rem;
     border: 1px solid var(--color-vora);
     border-radius: var(--radi);
-    padding: 2rem;
+    background-color: var(--color-superficie);
     box-shadow: var(--ombra);
-    max-width: 760px;
 }
 
-/* Dos camps per fila a PC (Flexbox) */
+/* Al mòbil, un camp per fila */
 .fila {
     display: flex;
-    gap: 1.25rem;
+    flex-direction: column;
 }
 
 .camp {
@@ -746,8 +886,8 @@ main {
 }
 
 .camp label {
-    font-weight: 600;
     margin-bottom: 0.35rem;
+    font-weight: 600;
 }
 
 .obligatori {
@@ -755,44 +895,53 @@ main {
 }
 
 .ajuda {
-    font-size: 0.85rem;
-    color: var(--color-text-suau);
     margin-top: 0.3rem;
+    color: var(--color-text-suau);
+    font-size: 0.85rem;
+}
+
+/* Missatge d'error que escriu JavaScript sota cada camp */
+.error-camp {
+    min-height: 1.2em;
+    margin-top: 0.25rem;
+    color: var(--color-error);
+    font-size: 0.85rem;
+    font-weight: 600;
 }
 
 /* Estat normal dels camps */
 .camp input,
 .camp select,
 .camp textarea {
-    font: inherit;
     padding: 0.7rem 0.9rem;
     border: 2px solid var(--color-vora);
     border-radius: 8px;
-    background-color: var(--color-fons);
+    background-color: #121217;
     color: var(--color-text);
+    font: inherit;
     transition: border-color var(--transicio), box-shadow var(--transicio);
 }
 
 .camp textarea {
-    resize: vertical;
     min-height: 140px;
+    resize: vertical;
 }
 
 /* Estat amb focus */
 .camp input:focus,
 .camp select:focus,
 .camp textarea:focus {
-    border-color: var(--color-secundari);
-    box-shadow: 0 0 0 4px rgba(78, 168, 222, 0.3);
+    border-color: var(--color-or);
+    box-shadow: 0 0 0 4px rgba(224, 184, 79, 0.25);
     outline: none;
 }
 
-/* Estat no vàlid: només quan l'usuari ja hi ha interactuat (:user-invalid) */
+/* Estat no vàlid: només després que l'usuari hi hagi interactuat */
 .camp input:user-invalid,
 .camp select:user-invalid,
 .camp textarea:user-invalid {
     border-color: var(--color-error);
-    background-color: rgba(192, 57, 43, 0.06);
+    background-color: rgba(255, 107, 107, 0.08);
 }
 
 /* Estat vàlid després d'interactuar-hi */
@@ -816,18 +965,19 @@ main {
     accent-color: var(--color-accent);
 }
 
+/* Botons a tota l'amplada al mòbil */
 .botons {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     gap: 1rem;
 }
 
 .missatge-enviat {
     margin-top: 1.5rem;
     padding: 1rem 1.2rem;
-    border-radius: 8px;
-    background-color: rgba(30, 138, 82, 0.12);
     border-left: 5px solid var(--color-ok);
+    border-radius: 8px;
+    background-color: rgba(62, 207, 142, 0.12);
 }
 
 .missatge-enviat[hidden] {
@@ -835,123 +985,64 @@ main {
 }
 
 
-/* 12. MEDIA QUERIES ======================================================= */
+/* 13. BOTÓ "TORNAR A DALT" I ANIMACIONS =================================== */
+/* El crea JavaScript i apareix quan es baixa per la pàgina */
+.tornar-dalt {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 40;
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--color-or);
+    border-radius: 50%;
+    background-color: var(--color-primari);
+    color: var(--color-or);
+    font-size: 1.3rem;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transicio), visibility var(--transicio);
+}
 
-/* ---- Tauleta: fins a 768px ---- */
-@media (max-width: 768px) {
+.tornar-dalt.visible {
+    opacity: 1;
+    visibility: visible;
+}
 
-    /* 1) Títols més petits */
-    h1 { font-size: 2rem; }
-    h2 { font-size: 1.5rem; }
+.tornar-dalt:hover {
+    background-color: var(--color-accent);
+    color: #fff;
+}
 
-    /* 2) Capçalera: el menú passa a una segona línia i ocupa tota l'amplada */
-    .capcalera .contenidor {
-        flex-wrap: wrap;
-        padding-top: 0.6rem;
-        padding-bottom: 0.6rem;
+/* Animació d'entrada suau del hero i dels títols de pàgina */
+@keyframes apareix {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
     }
-
-    .capcalera nav {
-        flex-basis: 100%;
-    }
-
-    /* 3) Hero més compacte */
-    .hero {
-        padding: 2rem;
-        gap: 2rem;
-    }
-
-    .hero-imatge {
-        flex-basis: 150px;
-    }
-
-    /* 4) Targetes: de 4 a 2 columnes */
-    .targeta {
-        flex-basis: calc(50% - 1.5rem);
-    }
-
-    /* 5) Projectes: una sola columna */
-    .projecte {
-        flex-basis: 100%;
-    }
-
-    /* 6) Galeria: de 4 a 2 columnes */
-    .galeria-element {
-        flex-basis: calc(50% - 1.25rem);
-    }
-
-    /* 7) Sobre mi: l'aside passa a sobre del text */
-    .sobre-mi {
-        flex-direction: column-reverse;
-    }
-
-    .fitxa {
-        width: 100%;
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
-/* ---- Mòbil: fins a 480px ---- */
+.hero,
+main h1 {
+    animation: apareix 0.6s ease both;
+}
+
+
+/* 14. MEDIA QUERIES ======================================================= */
+
+/* ---- Mòbil petit: la taula es converteix en targetes ----
+   (excepció a l'enfocament mobile first: és més fàcil transformar la taula
+   només en pantalles petites que desfer-ho després) */
 @media (max-width: 480px) {
 
-    /* 1) Títols i amplada del contingut */
-    h1 { font-size: 1.7rem; }
-    h2 { font-size: 1.35rem; }
-
-    .contenidor {
-        padding: 0 1rem;
-    }
-
-    main {
-        padding-top: 1.5rem;
-    }
-
-    /* 2) Menú vertical: un enllaç per línia, fàcil de tocar amb el dit */
-    .menu {
-        flex-direction: column;
-        align-items: stretch;
-        width: 100%;
-    }
-
-    .menu a {
-        padding: 0.75rem 1rem;
-        text-align: center;
-    }
-
-    /* 3) Hero en columna, amb la imatge a dalt */
-    .hero {
-        flex-direction: column-reverse;
-        text-align: center;
-        padding: 1.5rem;
-    }
-
-    .hero-accions {
-        justify-content: center;
-    }
-
-    .hero-imatge {
-        flex-basis: auto;
-        width: 120px;
-    }
-
-    /* 4) Targetes, galeria i projectes a una sola columna */
-    .targeta,
-    .galeria-element {
-        flex-basis: 100%;
-    }
-
-    .projecte {
-        flex-direction: column;
-    }
-
-    .projecte img {
-        flex-basis: auto;
-        aspect-ratio: 16 / 9;
-    }
-
-    /* 5) Taula: cada fila es converteix en una targeta apilada */
     .taula thead {
-        position: absolute;          /* capçalera oculta visualment però */
-        width: 1px;                  /* accessible als lectors de pantalla */
+        position: absolute;        /* oculta visualment però llegible */
+        width: 1px;
         height: 1px;
         overflow: hidden;
         clip-path: inset(50%);
@@ -967,53 +1058,185 @@ main {
     }
 
     .taula tr {
-        border-bottom: 3px solid var(--color-accent);
         padding: 0.5rem 0;
+        border-bottom: 3px solid var(--color-accent);
     }
 
     .taula tbody th {
         background-color: var(--color-secundari);
-        color: #fff;
     }
 
     .taula td {
         border-bottom: 1px dashed var(--color-vora);
     }
 
-    /* El nom de la columna surt de l'atribut data-etiqueta de cada cel·la */
+    /* El nom de la columna surt de l'atribut data-etiqueta */
     .taula td::before {
         content: attr(data-etiqueta) ": ";
-        font-weight: 700;
         color: var(--color-text-suau);
-    }
-
-    /* 6) Formulari: un camp per fila i botons a tota l'amplada */
-    .fila {
-        flex-direction: column;
-        gap: 0;
-    }
-
-    .formulari {
-        padding: 1.25rem;
-    }
-
-    .botons .boto {
-        flex: 1 1 100%;
-        text-align: center;
-    }
-
-    /* 7) Peu de pàgina centrat */
-    .peu .contenidor {
-        flex-direction: column;
-        text-align: center;
+        font-weight: 700;
     }
 }
 
-/* Respecta la preferència d'usuari de reduir les animacions */
+/* ---- TAULETA: a partir de 481px ---- */
+@media (min-width: 481px) {
+
+    :root {
+        --espai: 1.5rem;           /* més marge lateral */
+    }
+
+    /* 1) Títols més grans */
+    h1 { font-size: 2.1rem; }
+    h2 { font-size: 1.55rem; }
+
+    /* 2) Menú horitzontal a una segona línia; ja no cal el botó hamburguesa */
+    .js .boto-menu {
+        display: none;
+    }
+
+    .menu,
+    .js .menu {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .menu a {
+        padding: 0.5rem 0.9rem;
+    }
+
+    /* 3) Targetes i galeria a 2 columnes; personatges a 2 columnes (Grid) */
+    .targeta,
+    .galeria-element {
+        flex-basis: calc(50% - 1.5rem);
+    }
+
+    .personatges {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* 4) Formulari: dos camps per fila i botons en línia */
+    .fila {
+        flex-direction: row;
+        gap: 1.25rem;
+    }
+
+    .formulari {
+        padding: 2rem;
+    }
+
+    .botons {
+        flex-direction: row;
+    }
+
+    /* 5) Peu en files */
+    .peu .contenidor {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        text-align: left;
+    }
+
+    .peu-bloc {
+        flex: 1 1 220px;
+    }
+
+    .peu-credits {
+        flex-basis: 100%;
+    }
+}
+
+/* ---- ORDINADOR: a partir de 769px ---- */
+@media (min-width: 769px) {
+
+    /* 1) Títols grans */
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 1.8rem; }
+
+    main {
+        padding-top: 2.5rem;
+    }
+
+    /* 2) Menú a la mateixa línia que el logo, a la dreta */
+    .capcalera .contenidor {
+        flex-wrap: nowrap;
+        min-height: 70px;
+    }
+
+    .capcalera nav {
+        flex-basis: auto;
+    }
+
+    .menu,
+    .js .menu {
+        justify-content: flex-end;
+    }
+
+    /* 3) Hero en fila: text a l'esquerra i pòster a la dreta */
+    .hero {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 3rem;
+        padding: 2.5rem;
+        text-align: left;
+    }
+
+    .hero-accions {
+        justify-content: flex-start;
+    }
+
+    .hero-imatge {
+        flex: 0 0 280px;
+    }
+
+    /* 4) Text i fitxa lateral en dues columnes */
+    .dues-columnes {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .columna-text {
+        flex: 1 1 65%;
+    }
+
+    .fitxa {
+        flex: 1 1 30%;
+    }
+
+    /* 5) Targetes i galeria a 4 columnes; personatges a 3 (Grid) */
+    .targeta,
+    .galeria-element {
+        flex-basis: calc(25% - 1.5rem);
+    }
+
+    .personatges {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* 6) Millors moments en fila, alternant el costat de la imatge (zig-zag) */
+    .moment {
+        flex-direction: row;
+        align-items: center;
+        gap: 2rem;
+        padding: 1.5rem;
+    }
+
+    .moment:nth-child(even) {
+        flex-direction: row-reverse;
+    }
+
+    .moment-imatge {
+        flex: 0 0 48%;
+    }
+}
+
+/* Respecta la preferència del sistema de reduir les animacions */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
+        animation: none !important;
         transition: none !important;
         scroll-behavior: auto !important;
     }
